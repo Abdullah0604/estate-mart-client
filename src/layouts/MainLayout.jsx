@@ -1,4 +1,5 @@
 import { Outlet } from "react-router";
+import Navbar from "../components/Navbar/Navbar";
 
 function MainLayout() {
   return (
@@ -6,12 +7,10 @@ function MainLayout() {
       <div>
         <Navbar />
       </div>
-      <div className="max-w-[1480px] mx-auto">
+      <div className="max-w-[1480px] min-h-[100vh] mx-auto ">
         <Outlet />
       </div>
-      <div>
-        <Footer />
-      </div>
+      <div>{/* <Footer /> */}</div>
     </div>
   );
 }

@@ -5,3 +5,22 @@
 body {
   font-family: "Poppins", sans-serif;
 }
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+@layer base {
+  html {
+    @apply transition-colors duration-500;
+  }
+  body {
+    @apply bg-white dark:bg-gray-900 dark:text-slate-200;
+  }
+}
+.active {
+  color: oklch(50.8% 0.118 165.612);
+}
+.dashboard-links > .active {
+  color: oklch(50.8% 0.118 165.612);
+}
+.login .active {
+  color: aliceblue;
+}
