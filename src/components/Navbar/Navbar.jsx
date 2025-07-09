@@ -13,7 +13,8 @@ import {
   FaUserPlus,
   FaSignInAlt,
 } from "react-icons/fa";
-// import Logo from "../Logo/Logo";
+import Logo from "../Logo/Logo";
+
 // import useAuth from "../../hooks/useAuth";
 
 function Navbar() {
@@ -104,10 +105,9 @@ function Navbar() {
 
   return (
     <div className="bg-white/80 dark:bg-gray-950/80 fixed top-0 z-100 w-full">
-      <div className="max-w-[1480px]  mx-auto px-2  min-[500px]:px-6 xl:px-0 flex w-full justify-between items-center py-5  ">
+      <div className="max-w-[1480px]  mx-auto px-4  min-[500px]:px-6 xl:px-0 flex w-full justify-between items-center py-5  ">
         <div>
-          {/* <Logo /> */}
-          logo
+          <Logo />
         </div>
 
         {/* navbar end */}
@@ -146,13 +146,13 @@ function Navbar() {
                   className="w-10 h-10 object-cover rounded-full"
                   src={user && user.photoURL}
                 />
-                <FaAngleDown size={20} className="text-orange-500" />
+                <FaAngleDown size={20} className="text-emerald-500" />
                 {isOpenMenu && (
                   <div className="w-48 absolute bg-base-300/90 dark:bg-slate-300/10 z-50 shadow-2xl rounded-lg top-14 right-2 pt-5  space-y-4">
                     <ul className="xl:hidden space-y-2 px-2">{links}</ul>
                     <button
                       onClick={handleLogOut}
-                      className="bg-orange-400 w-full text-left shadow py-2 flex items-center  gap-2 px-6 sm:px-6 text-slate-100 rounded-b-lg"
+                      className="bg-emerald-700-400 w-full text-left shadow py-2 flex items-center  gap-2 px-6 sm:px-6 text-slate-100 rounded-b-lg"
                     >
                       logout{" "}
                       <span className="font-bold">

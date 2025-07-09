@@ -1,0 +1,13 @@
+function Logo() {
+  return (
+    <div className="inline-block ">
+      <h2 className="text-2xl md:text-3xl font-extrabold bg-gradient-to-r from-emerald-700 via-emerald-500 to-emerald-400 bg-clip-text text-transparent tracking-wide">
+        EstateMart
+      </h2>
+      <span className="block text-xs  font-medium text-gray-500 uppercase  tracking-widest -mt-1">
+        Where Dreams Meet Realty
+      </span>
+    </div>
+  );
+}
+export default Logo;
