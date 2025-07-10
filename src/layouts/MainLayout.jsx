@@ -10,7 +10,7 @@ function MainLayout() {
       <div>
         <Navbar />
       </div>
-      <div className="max-w-[1480px]  min-h-[100vh] mx-auto pt-28 ">
+      <div className="max-w-[1480px]  min-h-[100vh] mx-auto pt-24 ">
         <Outlet />
       </div>
       <div>

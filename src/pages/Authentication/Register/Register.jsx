@@ -6,6 +6,7 @@ import registerAnimation from "../../../assets/lotties/auth.json";
 import { toast } from "react-toastify";
 import { Link } from "react-router";
 import validatePassword from "../form-utils/validatePassword.js";
+import axios from "axios";
 
 const Register = () => {
   const {
@@ -14,8 +15,9 @@ const Register = () => {
     formState: { errors },
   } = useForm();
 
-  const onSubmit = (data) => {
+  const onSubmit = async (data) => {
     const password = data.password;
+    const image = data.image[0];
     // Validate password
     const isValidPassword = validatePassword(password);
     if (!isValidPassword) return;
@@ -25,7 +27,20 @@ const Register = () => {
       return;
     }
 
+    const imageData = new FormData();
+    imageData.append("file", image);
+    imageData.append("upload_preset", "first_upload_image_cloudinary");
+    imageData.append("cloud_name", import.meta.env.VITE_cloudinary_key);
+    const cloudinaryRes = await axios.post(
+      ` https://api.cloudinary.com/v1_1/${
+        import.meta.env.VITE_cloudinary_key
+      }/image/upload`,
+      imageData
+    );
+
+    console.log(cloudinaryRes.data?.url);
     console.log("Form data:", data);
+    console.log("Form image:", data.image[0]);
     toast.success("Registration successful (demo)");
   };
 
