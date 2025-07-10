@@ -1,6 +1,6 @@
 import React from "react";
 import { useForm } from "react-hook-form";
-import FormInput from "./FormInput";
+import FormInput from "../shared-input/FormInput.jsx";
 import Lottie from "lottie-react";
 import registerAnimation from "../../../assets/lotties/auth.json";
 import { toast } from "react-toastify";
