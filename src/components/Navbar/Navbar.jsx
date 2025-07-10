@@ -1,14 +1,11 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { FaAngleDown, FaBars, FaBell } from "react-icons/fa";
 import { NavLink, useNavigate } from "react-router";
 import { CiLogout } from "react-icons/ci";
-import { IoMoon, IoSunny } from "react-icons/io5";
 import { RxCross1 } from "react-icons/rx";
 import {
   FaHome,
   FaBuilding,
-  FaInfoCircle,
-  FaEnvelope,
   FaTachometerAlt,
   FaUserPlus,
   FaSignInAlt,
@@ -72,7 +69,7 @@ function Navbar() {
           <li className="login" onClick={handleCloseMenu}>
             <NavLink
               to="/login"
-              className="flex items-center gap-2 px-3 py-2 lg:text-base text-sm md:text-md font-medium lg:px-6 lg:py-2 lg:rounded-lg lg:text-slate-100 lg:bg-emerald-700"
+              className="flex items-center gap-2 px-3 py-2 lg:text-base text-sm md:text-md font-medium lg:px-6 lg:py-2 lg:rounded-lg lg:text-slate-100 lg:bg-primaryColor"
             >
               <FaSignInAlt /> Login
             </NavLink>
@@ -81,22 +78,6 @@ function Navbar() {
       )}
     </>
   );
-
-  //theme control starts
-
-  const [theme, setTheme] = useState(localStorage.getItem("theme") || "light");
-
-  useEffect(() => {
-    const html = document.documentElement;
-    html.setAttribute("data-theme", theme);
-    localStorage.setItem("theme", theme);
-  }, [theme]);
-
-  const toggleTheme = () => {
-    setTheme(theme === "light" ? "dark" : "light");
-  };
-
-  //theme control end
 
   const handleLogOut = () => {
     // userLogOut();
@@ -112,24 +93,6 @@ function Navbar() {
 
         {/* navbar end */}
         <div className="end-navlink flex items-center gap-3">
-          {/* theme controller */}
-          <div>
-            <button
-              onClick={toggleTheme}
-              className=" p-2 rounded-full bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors"
-            >
-              {theme === "dark" ? (
-                <span className="text-amber-400">
-                  <IoSunny size={18} />
-                </span>
-              ) : (
-                <span className="">
-                  <IoMoon size={18} />
-                </span>
-              )}
-            </button>
-          </div>
-
           {/* for desktop and user has or not */}
           <div className="hidden lg:flex xl:items-center">
             <ul className=" flex gap-5 ">{links}</ul>

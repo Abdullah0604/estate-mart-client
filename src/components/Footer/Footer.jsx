@@ -8,7 +8,7 @@ import { Link } from "react-router";
 
 const Footer = () => {
   return (
-    <footer className="bg-gradient-to-r from-emerald-800 via-emerald-700 to-emerald-600 text-white pt-12 pb-6">
+    <footer className="bg-primaryColor text-white pt-12 pb-6">
       <div className="max-w-[1480px] mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8">
         {/* Brand + Description */}
         <div>
@@ -104,10 +104,11 @@ const Footer = () => {
         <br />
         Designed by{" "}
         <a
-          href="https://yourportfolio.com"
+          href="https://mohammed-abdullah0604.netlify.app"
+          target="_blank"
           className="underline hover:text-white"
         >
-          YourName
+          Mohammed Abdullah
         </a>
       </div>
     </footer>
