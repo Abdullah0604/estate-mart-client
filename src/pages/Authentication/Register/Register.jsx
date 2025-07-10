@@ -1,14 +1,20 @@
-import React from "react";
 import { useForm } from "react-hook-form";
-import FormInput from "../shared-input/FormInput.jsx";
+import FormInput from "../shared/FormInput.jsx";
 import Lottie from "lottie-react";
 import registerAnimation from "../../../assets/lotties/auth.json";
 import { toast } from "react-toastify";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import validatePassword from "../form-utils/validatePassword.js";
 import axios from "axios";
+import useAuth from "../../../hooks/useAuth.jsx";
+import SocialLogin from "../shared/SocialLogin.jsx";
+import Swal from "sweetalert2";
+import { fbRegisterError } from "../form-utils/firebaseErrors.js";
 
 const Register = () => {
+  const { setUser, createUser, updateUserProfile, setLoading } = useAuth();
+
+  const navigate = useNavigate();
   const {
     register,
     handleSubmit,
@@ -31,6 +37,7 @@ const Register = () => {
     imageData.append("file", image);
     imageData.append("upload_preset", "first_upload_image_cloudinary");
     imageData.append("cloud_name", import.meta.env.VITE_cloudinary_key);
+
     const cloudinaryRes = await axios.post(
       ` https://api.cloudinary.com/v1_1/${
         import.meta.env.VITE_cloudinary_key
@@ -38,10 +45,37 @@ const Register = () => {
       imageData
     );
 
+    const userInfo = {
+      ...data,
+    };
+    createUser(data?.email, data?.password)
+      .then((result) => {
+        updateUserProfile(data?.name, cloudinaryRes?.data?.url).then(() => {
+          setUser({
+            ...result.user,
+            displayName: data?.name,
+            photoURL: cloudinaryRes?.data?.url,
+          });
+          setLoading(false);
+          if (result.user) {
+            Swal.fire({
+              title: "Welcome To Estate Mart!",
+              text: "Your account has been created!",
+              icon: "success",
+            });
+          }
+        });
+        navigate("/");
+      })
+      .catch((error) => {
+        // console.log(error.message);
+        fbRegisterError(error);
+        setLoading(false);
+      });
     console.log(cloudinaryRes.data?.url);
     console.log("Form data:", data);
     console.log("Form image:", data.image[0]);
-    toast.success("Registration successful (demo)");
+    // toast.success("Registration successful (demo)");
   };
 
   return (
@@ -128,6 +162,8 @@ const Register = () => {
               <span className="text-[#077F46] cursor-pointer">Login</span>
             </Link>
           </p>
+          <div className="divider">OR</div>
+          <SocialLogin />
         </div>
       </div>
     </div>

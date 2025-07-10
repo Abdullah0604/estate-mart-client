@@ -1,13 +1,19 @@
-// src/components/auth/Login.jsx
-import React from "react";
 import { useForm } from "react-hook-form";
 import Lottie from "lottie-react";
 import loginAnimation from "../../../assets/lotties/auth.json";
 import { toast } from "react-toastify";
-import FormInput from "../shared-input/FormInput";
-import { Link } from "react-router";
+import FormInput from "../shared/FormInput";
+import { Link, useLocation, useNavigate } from "react-router";
+import SocialLogin from "../shared/SocialLogin";
+import useAuth from "../../../hooks/useAuth";
+import Swal from "sweetalert2";
+import { fbLoginError } from "../form-utils/firebaseErrors";
 
 const Login = () => {
+  const { setUser, setLoading, loginUser } = useAuth();
+  const navigate = useNavigate();
+  const { state } = useLocation();
+
   const {
     register,
     handleSubmit,
@@ -22,7 +28,25 @@ const Login = () => {
       return;
     }
 
-    // Fake login flow
+    //login flow
+    loginUser(email, password)
+      .then((result) => {
+        setUser({ ...result.user });
+        setLoading(false);
+        if (result.user) {
+          Swal.fire({
+            title: "Good to see you again!",
+            text: "You have logged in successfully!",
+            icon: "success",
+          });
+        }
+        navigate(`${state ? state : "/"}`);
+      })
+      .catch((error) => {
+        // console.log(error.message);
+        fbLoginError(error);
+        setLoading(false);
+      });
     console.log("Logging in with:", data);
     toast.success("Login successful (demo)");
   };
@@ -76,6 +100,8 @@ const Login = () => {
               <span className="text-[#077F46] cursor-pointer">Register</span>
             </Link>
           </p>
+          <div className="divider">OR</div>
+          <SocialLogin />
         </div>
       </div>
     </div>

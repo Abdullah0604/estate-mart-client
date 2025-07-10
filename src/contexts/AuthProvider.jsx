@@ -11,8 +11,6 @@ import {
   updateProfile,
 } from "firebase/auth";
 
-const googleProvider = new GoogleAuthProvider();
-
 function AuthProvider({ children }) {
   const [user, setUser] = useState();
   const [loading, setLoading] = useState(true);
@@ -38,6 +36,8 @@ function AuthProvider({ children }) {
   };
 
   const googleLogin = () => {
+    setLoading(true);
+    const googleProvider = new GoogleAuthProvider();
     return signInWithPopup(auth, googleProvider);
   };
   useEffect(() => {

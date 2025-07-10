@@ -11,18 +11,13 @@ import {
   FaSignInAlt,
 } from "react-icons/fa";
 import Logo from "../Logo/Logo";
-
-// import useAuth from "../../hooks/useAuth";
+import useAuth from "../../hooks/useAuth";
 
 function Navbar() {
   const [isOpenMenu, setIsOpenMenu] = useState(false);
   const navigate = useNavigate();
-  //   const { user, userLogOut } = useAuth();
-  //   const user = {
-  //     displayName: "Mohammed Abdullah",
-  //     photoURL: "https://i.ibb.co/p6FBLFS6/IMG-20210711-115302.jpg",
-  //   };
-  const user = null;
+  const { user, logoutUser } = useAuth();
+  console.log(user);
   const handleCloseMenu = () => {
     setIsOpenMenu(false);
   };
@@ -80,7 +75,7 @@ function Navbar() {
   );
 
   const handleLogOut = () => {
-    // userLogOut();
+    logoutUser();
     navigate("/");
   };
 
@@ -106,7 +101,7 @@ function Navbar() {
                 className="flex items-center gap-2 relative cursor-pointer"
               >
                 <img
-                  className="w-10 h-10 object-cover rounded-full"
+                  className="w-12 h-12 object-cover rounded-full"
                   src={user && user.photoURL}
                 />
                 <FaAngleDown size={20} className="text-emerald-500" />
@@ -115,7 +110,7 @@ function Navbar() {
                     <ul className="xl:hidden space-y-2 px-2">{links}</ul>
                     <button
                       onClick={handleLogOut}
-                      className="bg-emerald-700-400 w-full text-left shadow py-2 flex items-center  gap-2 px-6 sm:px-6 text-slate-100 rounded-b-lg"
+                      className="bg-primaryColor w-full text-left shadow py-2 flex items-center  gap-2 px-6 sm:px-6 text-slate-100 rounded-b-lg"
                     >
                       logout{" "}
                       <span className="font-bold">
