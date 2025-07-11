@@ -53,9 +53,15 @@ const ads = [
 const AdvertisementSection = () => {
   return (
     <section className="py-16 px-4 md:px-12 lg:px-24">
-      <h2 className="text-3xl md:text-4xl font-bold text-[#077F46] mb-10 text-center">
-        Advertisement Properties
-      </h2>
+      <div>
+        <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4 text-center">
+          Advertisement Properties
+        </h2>
+        <p className="text-center max-w-2xl mx-auto text-gray-600 mb-10 text-lg">
+          Browse our verified listings to find top-quality properties in prime
+          locations — all handpicked for value and trust.
+        </p>
+      </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {ads.map((ad) => (
           <PropertyCard key={ad.id} {...ad} />
