@@ -1,5 +1,6 @@
 import AboutSection from "../AboutSection/AboutSection";
 import Banner from "../Banner/BannerSection";
+import FAQSection from "../FAQS/FAQS";
 import WhyChooseUs from "../WhyChoose/WhyChoose";
 
 function Home() {
@@ -8,6 +9,7 @@ function Home() {
       <Banner />
       <AboutSection />
       <WhyChooseUs />
+      <FAQSection />
     </div>
   );
 }
