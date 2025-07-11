@@ -52,7 +52,7 @@ const ads = [
 
 const AdvertisementSection = () => {
   return (
-    <section className="py-16 px-4 md:px-12 lg:px-24">
+    <section className=" py-16 px-4 md:px-12 lg:px-24">
       <div>
         <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4 text-center">
           Advertisement Properties

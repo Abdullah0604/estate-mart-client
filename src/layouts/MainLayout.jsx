@@ -14,7 +14,7 @@ function MainLayout() {
       <div>
         <Navbar />
       </div>
-      <div className="  min-h-[100vh]   ">
+      <div className="max-w-[1480px] mx-auto  min-h-[100vh]   ">
         <Outlet />
       </div>
       <div>
