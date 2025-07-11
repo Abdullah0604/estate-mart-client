@@ -12,7 +12,7 @@ const Banner = () => {
         {/* Left Side */}
         <div>
           {/* Badge */}
-          <div className="text-center lg:text-left">
+          <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#077F46]/10 text-[#077F46] rounded-full w-fit">
               <MdOutlineHomeWork className="text-xl" />
               <span className="text-sm font-medium py-2">
@@ -27,7 +27,7 @@ const Banner = () => {
             </h1>
 
             {/* Description */}
-            <p className="text-gray-600 mb-7  mx-auto lg:mx-0  max-w-xl">
+            <p className="text-gray-600 mb-7    max-w-xl">
               EstateMart helps you explore verified real estate listings across
               the country with confidence and convenience.
             </p>
