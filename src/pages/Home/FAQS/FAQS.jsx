@@ -59,7 +59,7 @@ const FAQSection = () => {
                 className="collapse collapse-arrow bg-[#E8F5EC] text-gray-800 border border-[#cce7dc] shadow-md"
               >
                 <input type="checkbox" />
-                <div className="collapse-title text-lg font-semibold">
+                <div className="collapse-title  font-semibold">
                   {faq.question}
                 </div>
                 <div className="collapse-content">
