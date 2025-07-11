@@ -80,8 +80,8 @@ function Navbar() {
   };
 
   return (
-    <div className="bg-white/80 dark:bg-gray-950/80 fixed top-0 z-100 w-full">
-      <div className="max-w-[1480px]  mx-auto px-4  min-[500px]:px-6 xl:px-0 flex w-full justify-between items-center py-5  ">
+    <div className="bg-white/80 dark:bg-gray-950/80 px-4 fixed top-0 z-100 w-full">
+      <div className="max-w-[1480px]  mx-auto   min-[500px]:px-6 xl:px-0 flex w-full justify-between items-center py-5  ">
         <div>
           <Logo />
         </div>

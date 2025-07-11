@@ -1,4 +1,10 @@
+import Banner from "../Banner/BannerSection";
+
 function Home() {
-  return <div>This is home page</div>;
+  return (
+    <div>
+      <Banner />
+    </div>
+  );
 }
 export default Home;
