@@ -7,10 +7,10 @@ import BannerStats from "./BannerStats";
 
 const Banner = () => {
   return (
-    <section className=" py-12 px-4  pt-24 ">
-      <div className="max-w-[1480px] mx-auto grid grid-cols-1 min-[900px]:grid-cols-2 gap-y-24 items-center">
+    <section className=" py-12 px-4  pt-36 ">
+      <div className="max-w-[1480px] mx-auto flex flex-col-reverse min-[900px]:flex-row gap-y-24 ">
         {/* Left Side */}
-        <div>
+        <div className="flex-1">
           {/* Badge */}
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#077F46]/10 text-[#077F46] rounded-full w-fit">
@@ -41,7 +41,7 @@ const Banner = () => {
         </div>
 
         {/* Right Side */}
-        <div className="relative w-full flex justify-center">
+        <div className=" flex-1 relative w-full flex justify-center">
           <div className="relative w-full md:w-[480px] md:h-[480px] lg:w-[420px]  lg:h-[420px] xl:w-[480px] xl:h-[480px] ">
             <img
               src={bannerImg}
