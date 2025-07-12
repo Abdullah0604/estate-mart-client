@@ -76,7 +76,7 @@ const AddPropertyForm = ({ agentName, agentEmail }) => {
               {...register("image", { required: "Image is required" })}
               className="w-full mt-1 border border-gray-300 p-2 rounded-md"
             />
-            <small className="text-gray-500">Recommended: square size</small>
+            <small className="text-gray-500">Recommended: landscape size</small>
             {errors.image && (
               <p className="text-red-500 text-sm">{errors.image.message}</p>
             )}
