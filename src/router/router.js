@@ -4,6 +4,7 @@ import MainLayout from "../layouts/MainLayout";
 import Register from "../pages/Authentication/Register/Register";
 import Login from "../pages/Authentication/Login/Login";
 import AllProperties from "../pages/AllProperties/AllProperties";
+import PropertyDetails from "../pages/PropertyDetails/PropertyDetails";
 
 const router = createBrowserRouter([
   // main layout
@@ -18,6 +19,10 @@ const router = createBrowserRouter([
       {
         path: "all-properties",
         Component: AllProperties,
+      },
+      {
+        path: "property-details",
+        Component: PropertyDetails,
       },
       {
         path: "register",

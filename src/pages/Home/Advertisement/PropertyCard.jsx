@@ -35,7 +35,7 @@ const PropertyCard = ({ image, location, price, status, id }) => (
         )}
       </p>
       <Link
-        to={`/properties/${id}`}
+        to={`/property-details`}
         className="inline-flex items-center gap-2 px-4 py-2 bg-[#077F46] text-white text-sm rounded-full ml-5 hover:bg-[#066e3e] transition"
       >
         View Details <FaArrowRight size={14} />

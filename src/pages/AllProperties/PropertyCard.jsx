@@ -15,7 +15,7 @@ const PropertyCard = ({
   agentImage,
   price,
   status,
-  id,
+  // id,
 }) => (
   <div className="bg-white rounded-lg shadow-md overflow-hidden hover: duration-300">
     <img
@@ -53,7 +53,7 @@ const PropertyCard = ({
       </p>
 
       <Link
-        to={`/properties/${id}`}
+        to={`/property-details`}
         className="inline-flex items-center gap-2 px-4 py-2 bg-[#077F46] text-white text-sm rounded-full hover:bg-[#066e3e] transition"
       >
         View Details <FaArrowRight size={14} />
