@@ -5,7 +5,7 @@ import Logo from "../components/Logo/Logo";
 
 function UserDashboard() {
   return (
-    <div>
+    <div className="max-w-[1480px] mx-auto">
       <div className="drawer  lg:drawer-open ">
         <input id="my-drawer-2" type="checkbox" className="drawer-toggle" />
 
@@ -114,6 +114,17 @@ function UserDashboard() {
             <li className="text-base font-semibold border-b-2 border-gray-300/70">
               <NavLink
                 to="/user-dashboard/added-properties"
+                className="flex items-center gap-3"
+              >
+                <span className="bg-green-700 text-white rounded-full p-2">
+                  <FaStar size={20} />
+                </span>
+                Added Properties
+              </NavLink>
+            </li>
+            <li className="text-base font-semibold border-b-2 border-gray-300/70">
+              <NavLink
+                to="/user-dashboard/sold-properties"
                 className="flex items-center gap-3"
               >
                 <span className="bg-green-700 text-white rounded-full p-2">

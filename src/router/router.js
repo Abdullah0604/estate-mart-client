@@ -16,6 +16,7 @@ import PropertyBoughtPage from "../pages/Dashboard/UserPages/BoughtProperty/Prop
 import MyReviewsPage from "../pages/Dashboard/UserPages/ReviewPage/MyReviewsPage.jsx";
 import AddPropertyForm from "../pages/Dashboard/AgentPages/AddPropertyForm/AddPropertyForm.jsx";
 import MyAddedProperties from "../pages/Dashboard/AgentPages/MyAddedProperties/MyAddedProperties.jsx";
+import SoldProperties from "../pages/Dashboard/AgentPages/SoldProperties/SoldProperties.jsx";
 
 const router = createBrowserRouter([
   // main layout
@@ -74,6 +75,10 @@ const router = createBrowserRouter([
       {
         path: "added-properties",
         Component: MyAddedProperties,
+      },
+      {
+        path: "sold-properties",
+        Component: SoldProperties,
       },
     ],
   },
