@@ -5,6 +5,12 @@ import Register from "../pages/Authentication/Register/Register";
 import Login from "../pages/Authentication/Login/Login";
 import AllProperties from "../pages/AllProperties/AllProperties";
 import PropertyDetails from "../pages/PropertyDetails/PropertyDetails";
+// import MyProfile from "../pages/shared-components/MyProfile";
+import UserDashboard from "../layouts/UserDashboard";
+
+import AdminDashboard from "../layouts/AdminDashboard.jsx";
+import AgentDashboard from "../layouts/AgentDashboard.jsx";
+import Profile from "../pages/shared-components/MyProfile";
 
 const router = createBrowserRouter([
   // main layout
@@ -24,6 +30,7 @@ const router = createBrowserRouter([
         path: "property-details",
         Component: PropertyDetails,
       },
+
       {
         path: "register",
         Component: Register,
@@ -34,8 +41,39 @@ const router = createBrowserRouter([
       },
     ],
   },
-  // dashboard layout
-  {},
+  //user dashboard layout
+  {
+    path: "user-dashboard",
+    Component: UserDashboard,
+    children: [
+      {
+        path: "profile",
+        Component: Profile,
+      },
+    ],
+  },
+  //agent dashboard layout
+  {
+    path: "agent-dashboard",
+    Component: AgentDashboard,
+    children: [
+      {
+        path: "profile",
+        Component: Profile,
+      },
+    ],
+  },
+  //admin dashboard layout
+  {
+    path: "admin-dashboard",
+    Component: AdminDashboard,
+    children: [
+      {
+        path: "profile",
+        Component: Profile,
+      },
+    ],
+  },
 ]);
 
 export default router;

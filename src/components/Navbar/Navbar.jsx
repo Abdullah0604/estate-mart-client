@@ -43,7 +43,7 @@ function Navbar() {
       {user && (
         <li onClick={handleCloseMenu} className="font-medium">
           <NavLink
-            to="/dashboard"
+            to="/user-dashboard"
             className="flex items-center gap-2 px-3 py-2 lg:text-base text-sm md:text-md"
           >
             <FaTachometerAlt /> Dashboard
