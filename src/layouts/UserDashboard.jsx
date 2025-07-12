@@ -12,7 +12,7 @@ import Logo from "../components/Logo/Logo";
 function UserDashboard() {
   return (
     <div>
-      <div className="drawer  lg:drawer-open px-4">
+      <div className="drawer  lg:drawer-open ">
         <input id="my-drawer-2" type="checkbox" className="drawer-toggle" />
 
         <div className="drawer-content flex flex-col">
@@ -42,7 +42,7 @@ function UserDashboard() {
             <div className=" flex-1 ">Dashboard</div>
           </div>
           {/* Page content here */}
-          <div>
+          <div className="px-4">
             <Outlet />
           </div>
         </div>
@@ -66,6 +66,17 @@ function UserDashboard() {
                   <FaUserCircle size={20} />
                 </span>
                 My Profile
+              </Link>
+            </li>
+            <li className="text-base font-semibold border-b-2 border-gray-300/70  ">
+              <Link
+                to="/user-dashboard/wishlist"
+                className="flex items-center gap-3"
+              >
+                <span className="bg-green-300 rounded-full p-2">
+                  <FaUserCircle size={20} />
+                </span>
+                Wishlist
               </Link>
             </li>
 

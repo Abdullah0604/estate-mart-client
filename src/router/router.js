@@ -11,6 +11,7 @@ import UserDashboard from "../layouts/UserDashboard";
 import AdminDashboard from "../layouts/AdminDashboard.jsx";
 import AgentDashboard from "../layouts/AgentDashboard.jsx";
 import Profile from "../pages/shared-components/MyProfile";
+import WishlistPage from "../pages/Dashboard/UserPages/WishlistPage/WishlistPage.jsx";
 
 const router = createBrowserRouter([
   // main layout
@@ -49,6 +50,10 @@ const router = createBrowserRouter([
       {
         path: "profile",
         Component: Profile,
+      },
+      {
+        path: "wishlist",
+        Component: WishlistPage,
       },
     ],
   },
