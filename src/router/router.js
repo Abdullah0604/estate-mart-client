@@ -13,6 +13,7 @@ import AgentDashboard from "../layouts/AgentDashboard.jsx";
 import Profile from "../pages/shared-components/MyProfile";
 import WishlistPage from "../pages/Dashboard/UserPages/WishlistPage/WishlistPage.jsx";
 import PropertyBoughtPage from "../pages/Dashboard/UserPages/BoughtProperty/PropertyBoughtPage.jsx";
+import MyReviewsPage from "../pages/Dashboard/UserPages/ReviewPage/MyReviewsPage.jsx";
 
 const router = createBrowserRouter([
   // main layout
@@ -59,6 +60,10 @@ const router = createBrowserRouter([
       {
         path: "properties-bought",
         Component: PropertyBoughtPage,
+      },
+      {
+        path: "all-reviews",
+        Component: MyReviewsPage,
       },
     ],
   },
