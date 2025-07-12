@@ -1,12 +1,6 @@
-import { Link, Outlet } from "react-router";
+import { NavLink, Outlet } from "react-router";
 
-import {
-  FaHistory,
-  FaMapMarkerAlt,
-  FaUserCircle,
-  FaUserCheck,
-  FaUserClock,
-} from "react-icons/fa";
+import { FaUserCircle, FaHeart, FaHome, FaStar } from "react-icons/fa";
 import Logo from "../components/Logo/Logo";
 
 function UserDashboard() {
@@ -53,101 +47,69 @@ function UserDashboard() {
             aria-label="close sidebar"
             className="drawer-overlay"
           ></label>
-          <ul className="menu dashboard-links bg-sky-100 max-w-[280px] text-base-content min-h-full w-80 p-4">
+          <ul className="menu dashboard-links bg-slate-200 max-w-[280px] text-base-content min-h-full w-80 p-4">
             {/* Sidebar content here */}
             <Logo />
 
             <li className="text-base font-semibold border-b-2 border-gray-300/70 mt-5">
-              <Link
+              <NavLink
                 to="/user-dashboard/profile"
                 className="flex items-center gap-3"
               >
-                <span className="bg-green-300 rounded-full p-2">
+                <span className="bg-green-700 text-white rounded-full p-2">
                   <FaUserCircle size={20} />
                 </span>
                 My Profile
-              </Link>
+              </NavLink>
             </li>
-            <li className="text-base font-semibold border-b-2 border-gray-300/70  ">
-              <Link
+
+            <li className="text-base font-semibold border-b-2 border-gray-300/70">
+              <NavLink
                 to="/user-dashboard/wishlist"
                 className="flex items-center gap-3"
               >
-                <span className="bg-green-300 rounded-full p-2">
-                  <FaUserCircle size={20} />
+                <span className="bg-green-700 text-white rounded-full p-2">
+                  <FaHeart size={20} />
                 </span>
                 Wishlist
-              </Link>
+              </NavLink>
             </li>
-            <li className="text-base font-semibold border-b-2 border-gray-300/70  ">
-              <Link
+
+            <li className="text-base font-semibold border-b-2 border-gray-300/70">
+              <NavLink
                 to="/user-dashboard/properties-bought"
                 className="flex items-center gap-3"
               >
-                <span className="bg-green-300 rounded-full p-2">
-                  <FaUserCircle size={20} />
+                <span className="bg-green-700 text-white rounded-full p-2">
+                  <FaHome size={20} />
                 </span>
                 Bought Properties
-              </Link>
+              </NavLink>
             </li>
-            <li className="text-base font-semibold border-b-2 border-gray-300/70  ">
-              <Link
+
+            <li className="text-base font-semibold border-b-2 border-gray-300/70">
+              <NavLink
                 to="/user-dashboard/all-reviews"
                 className="flex items-center gap-3"
               >
-                <span className="bg-green-300 rounded-full p-2">
-                  <FaUserCircle size={20} />
+                <span className="bg-green-700 text-white rounded-full p-2">
+                  <FaStar size={20} />
                 </span>
                 All Reviews
-              </Link>
+              </NavLink>
             </li>
 
+            {/* agent links */}
             <li className="text-base font-semibold border-b-2 border-gray-300/70">
-              <Link
-                to="/dashboard/payment-history"
+              <NavLink
+                to="/user-dashboard/add-property"
                 className="flex items-center gap-3"
               >
-                <FaHistory />
-                Payment History
-              </Link>
-            </li>
-
-            <li className="text-base font-semibold border-b-2 border-gray-300/70">
-              <Link
-                to="/dashboard/track-parcel"
-                className="flex items-center gap-3"
-              >
-                <FaMapMarkerAlt />
-                Track Parcel
-              </Link>
-            </li>
-
-            <li className="text-base font-semibold border-b-2 border-gray-300/70">
-              <Link to="/dashboard/profile" className="flex items-center gap-3">
-                <FaUserCircle />
-                Update Profile
-              </Link>
-            </li>
-
-            {/* 🔽 New Links Added Below */}
-            <li className="text-base font-semibold border-b-2 border-gray-300/70">
-              <Link
-                to="/dashboard/active-riders"
-                className="flex items-center gap-3"
-              >
-                <FaUserCheck />
-                Active Riders
-              </Link>
-            </li>
-
-            <li className="text-base font-semibold border-b-2 border-gray-300/70">
-              <Link
-                to="/dashboard/pending-riders"
-                className="flex items-center gap-3"
-              >
-                <FaUserClock />
-                Pending Riders
-              </Link>
+                <span className="bg-green-700 text-white rounded-full p-2">
+                  <FaStar size={20} />
+                </span>
+                Add Property
+              </NavLink>
             </li>
           </ul>
         </div>

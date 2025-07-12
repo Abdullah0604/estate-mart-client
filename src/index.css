@@ -14,7 +14,7 @@ body {
 .active {
   color: oklch(50.8% 0.118 165.612);
 }
-.dashboard-links > .active {
+.dashboard-links li .active {
   color: oklch(50.8% 0.118 165.612);
 }
 .login .active {
