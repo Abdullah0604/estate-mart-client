@@ -79,6 +79,17 @@ function UserDashboard() {
                 Wishlist
               </Link>
             </li>
+            <li className="text-base font-semibold border-b-2 border-gray-300/70  ">
+              <Link
+                to="/user-dashboard/properties-bought"
+                className="flex items-center gap-3"
+              >
+                <span className="bg-green-300 rounded-full p-2">
+                  <FaUserCircle size={20} />
+                </span>
+                Wishlist
+              </Link>
+            </li>
 
             <li className="text-base font-semibold border-b-2 border-gray-300/70">
               <Link
