@@ -144,6 +144,18 @@ function UserDashboard() {
                 Requested Properties
               </NavLink>
             </li>
+            {/* admin pages */}
+            <li className="text-base font-semibold border-b-2 border-gray-300/70">
+              <NavLink
+                to="/user-dashboard/manage-properties"
+                className="flex items-center gap-3"
+              >
+                <span className="bg-green-700 text-white rounded-full p-2">
+                  <FaStar size={20} />
+                </span>
+                Manage Properties
+              </NavLink>
+            </li>
           </ul>
         </div>
       </div>
