@@ -1,8 +1,16 @@
 import { useForm } from "react-hook-form";
-import { toast } from "react-toastify";
 import FormInput from "./FormInput";
+import useAuth from "../../../../hooks/useAuth";
+import axios from "axios";
+import Swal from "sweetalert2";
+import useSaveDataToDB from "../../../../hooks/useSaveData";
+import { errorAlert, successAlert } from "../../../alerts/alerts";
+import Loader from "../../../../components/Loader/Loader";
 
-const AddPropertyForm = ({ agentName, agentEmail }) => {
+const AddPropertyForm = () => {
+  const { user } = useAuth();
+  const { mutate: savePropertyData, isPending } =
+    useSaveDataToDB("/properties");
   const {
     register,
     handleSubmit,
@@ -10,11 +18,65 @@ const AddPropertyForm = ({ agentName, agentEmail }) => {
     formState: { errors },
   } = useForm();
 
-  const onSubmit = (data) => {
-    console.log(data);
-    toast.success("Property submitted (fake submit for now)");
+  const onSubmit = async (data) => {
+    try {
+      const image = data.image[0];
+      const imageData = new FormData();
+      imageData.append("file", image);
+      imageData.append("upload_preset", "first_upload_image_cloudinary");
+      imageData.append("cloud_name", import.meta.env.VITE_cloudinary_key);
+
+      const cloudinaryRes = await axios.post(
+        `https://api.cloudinary.com/v1_1/${
+          import.meta.env.VITE_cloudinary_key
+        }/image/upload`,
+        imageData
+      );
+      if (!cloudinaryRes?.data?.url) {
+        errorAlert(
+          "Image Upload Failed",
+          "We couldn't upload the image. Please try again."
+        );
+        return;
+      }
+
+      const propertyInfo = {
+        title: data.title.trim(),
+        description: data.description.trim(),
+        location: data.location.trim(),
+        priceMin: Number(data.priceMin),
+        priceMax: Number(data.priceMax),
+        agentName: user.displayName,
+        agentEmail: user.email,
+        image: cloudinaryRes.data.url,
+        status: "pending",
+        createdAt: new Date().toISOString(),
+      };
+
+      // save property data in database
+      savePropertyData(propertyInfo, {
+        onSuccess: (res) => {
+          console.log("Property saved:", res);
+          successAlert(
+            "Property Submitted!",
+            "Your property listing has been added successfully and is pending admin verification."
+          );
+        },
+        onError: (error) => {
+          console.error("Error saving property:", error);
+          errorAlert("Error!", "Failed to submit property. Please try again.");
+        },
+      });
+    } catch (error) {
+      console.error("Upload error:", error);
+      errorAlert(
+        "Something Went Wrong",
+        "An unexpected error occurred while submitting your property. Please try again later."
+      );
+    }
   };
 
+  if (isPending) return <Loader />;
   return (
     <section className="py-10 md:px-12 lg:px-10">
       <div className="max-w-5xl mx-auto">
@@ -88,7 +150,7 @@ const AddPropertyForm = ({ agentName, agentEmail }) => {
             name="agentName"
             register={register}
             readOnly
-            defaultValue={agentName}
+            defaultValue={user?.displayName}
           />
 
           {/* Agent Email */}
@@ -97,7 +159,7 @@ const AddPropertyForm = ({ agentName, agentEmail }) => {
             name="agentEmail"
             register={register}
             readOnly
-            defaultValue={agentEmail}
+            defaultValue={user?.email}
           />
 
           {/* Price Range */}

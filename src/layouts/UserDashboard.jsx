@@ -16,6 +16,7 @@ import {
 } from "react-icons/md";
 import { RiBuilding4Line } from "react-icons/ri";
 import Logo from "../components/Logo/Logo";
+import { ToastContainer } from "react-toastify";
 
 function UserDashboard() {
   return (
@@ -50,6 +51,7 @@ function UserDashboard() {
             <div className=" flex-1 ">Dashboard</div>
           </div>
           {/* Page content here */}
+          <ToastContainer />
           <div className="px-4">
             <Outlet />
           </div>

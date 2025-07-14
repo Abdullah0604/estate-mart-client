@@ -7,7 +7,6 @@ import AllProperties from "../pages/AllProperties/AllProperties";
 import PropertyDetails from "../pages/PropertyDetails/PropertyDetails";
 // import MyProfile from "../pages/shared-components/MyProfile";
 import UserDashboard from "../layouts/UserDashboard";
-
 import AdminDashboard from "../layouts/AdminDashboard.jsx";
 import AgentDashboard from "../layouts/AgentDashboard.jsx";
 import Profile from "../pages/shared-components/MyProfile";
