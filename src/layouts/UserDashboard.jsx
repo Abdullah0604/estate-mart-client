@@ -1,6 +1,20 @@
 import { NavLink, Outlet } from "react-router";
-
-import { FaUserCircle, FaHeart, FaHome, FaStar } from "react-icons/fa";
+import {
+  FaUserCircle,
+  FaHeart,
+  FaHome,
+  FaStar,
+  FaPlus,
+  FaList,
+  FaDollarSign,
+  FaEnvelopeOpenText,
+} from "react-icons/fa";
+import {
+  MdManageAccounts,
+  MdOutlinePeopleAlt,
+  MdReviews,
+} from "react-icons/md";
+import { RiBuilding4Line } from "react-icons/ri";
 import Logo from "../components/Logo/Logo";
 
 function UserDashboard() {
@@ -106,44 +120,48 @@ function UserDashboard() {
                 className="flex items-center gap-3"
               >
                 <span className="bg-green-700 text-white rounded-full p-2">
-                  <FaStar size={20} />
+                  <FaPlus size={20} />
                 </span>
                 Add Property
               </NavLink>
             </li>
+
             <li className="text-base font-semibold border-b-2 border-gray-300/70">
               <NavLink
                 to="/user-dashboard/added-properties"
                 className="flex items-center gap-3"
               >
                 <span className="bg-green-700 text-white rounded-full p-2">
-                  <FaStar size={20} />
+                  <FaList size={20} />
                 </span>
                 Added Properties
               </NavLink>
             </li>
+
             <li className="text-base font-semibold border-b-2 border-gray-300/70">
               <NavLink
                 to="/user-dashboard/sold-properties"
                 className="flex items-center gap-3"
               >
                 <span className="bg-green-700 text-white rounded-full p-2">
-                  <FaStar size={20} />
+                  <FaDollarSign size={20} />
                 </span>
                 Sold Properties
               </NavLink>
             </li>
+
             <li className="text-base font-semibold border-b-2 border-gray-300/70">
               <NavLink
                 to="/user-dashboard/requested-properties"
                 className="flex items-center gap-3"
               >
                 <span className="bg-green-700 text-white rounded-full p-2">
-                  <FaStar size={20} />
+                  <FaEnvelopeOpenText size={20} />
                 </span>
                 Requested Properties
               </NavLink>
             </li>
+
             {/* admin pages */}
             <li className="text-base font-semibold border-b-2 border-gray-300/70">
               <NavLink
@@ -151,29 +169,31 @@ function UserDashboard() {
                 className="flex items-center gap-3"
               >
                 <span className="bg-green-700 text-white rounded-full p-2">
-                  <FaStar size={20} />
+                  <RiBuilding4Line size={20} />
                 </span>
                 Manage Properties
               </NavLink>
             </li>
+
             <li className="text-base font-semibold border-b-2 border-gray-300/70">
               <NavLink
                 to="/user-dashboard/manage-users"
                 className="flex items-center gap-3"
               >
                 <span className="bg-green-700 text-white rounded-full p-2">
-                  <FaStar size={20} />
+                  <MdOutlinePeopleAlt size={20} />
                 </span>
                 Manage Users
               </NavLink>
             </li>
+
             <li className="text-base font-semibold border-b-2 border-gray-300/70">
               <NavLink
                 to="/user-dashboard/manage-reviews"
                 className="flex items-center gap-3"
               >
                 <span className="bg-green-700 text-white rounded-full p-2">
-                  <FaStar size={20} />
+                  <MdReviews size={20} />
                 </span>
                 Manage Reviews
               </NavLink>

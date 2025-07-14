@@ -10,10 +10,11 @@ import useAuth from "../../../hooks/useAuth.jsx";
 import SocialLogin from "../shared/SocialLogin.jsx";
 import Swal from "sweetalert2";
 import { fbRegisterError } from "../form-utils/firebaseErrors.js";
+import useSaveDataToDB from "../../../hooks/useSaveData.jsx";
 
 const Register = () => {
   const { setUser, createUser, updateUserProfile, setLoading } = useAuth();
-
+  const { mutate: saveUser } = useSaveDataToDB("/users");
   const navigate = useNavigate();
   const {
     register,
@@ -45,17 +46,34 @@ const Register = () => {
       imageData
     );
 
-    const userInfo = {
-      ...data,
-    };
     createUser(data?.email, data?.password)
       .then((result) => {
         updateUserProfile(data?.name, cloudinaryRes?.data?.url).then(() => {
+          const user = result.user;
           setUser({
             ...result.user,
             displayName: data?.name,
             photoURL: cloudinaryRes?.data?.url,
           });
+
+          // save user info in database
+          const userInfo = {
+            name: user?.displayName,
+            email: user?.email,
+            image: user?.photoURL,
+            role: "user",
+            isVerified: false,
+            isFraud: false,
+            createdAt: new Date(
+              Number(user?.metadata?.createdAt)
+            ).toISOString(),
+            last_loggedAt: new Date(
+              Number(user?.metadata?.lastLoginAt)
+            ).toISOString(),
+          };
+
+          saveUser(userInfo);
+          console.log(result.user);
           setLoading(false);
           if (result.user) {
             Swal.fire({
