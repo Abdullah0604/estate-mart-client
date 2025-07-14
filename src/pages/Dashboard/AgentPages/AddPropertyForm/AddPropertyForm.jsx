@@ -48,7 +48,8 @@ const AddPropertyForm = () => {
         priceMax: Number(data.priceMax),
         agentName: user.displayName,
         agentEmail: user.email,
-        image: cloudinaryRes.data.url,
+        agent_image: user.photoURL,
+        property_image: cloudinaryRes.data.url,
         status: "pending",
         createdAt: new Date().toISOString(),
       };

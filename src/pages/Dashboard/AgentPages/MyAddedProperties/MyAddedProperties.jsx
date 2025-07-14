@@ -69,12 +69,14 @@ const MyAddedProperties = () => {
   const {
     data: addedProperties = [],
     isPending,
-    refetch,
+    // refetch,
   } = useQuery({
     queryKey: ["added-properties", user?.email],
     enabled: !!user?.email, // Wait until email is available
     queryFn: async () => {
-      const res = await axiosSecure.get(`/properties?email=${user.email}`);
+      const res = await axiosSecure.get(
+        `/agent/properties?email=${user.email}`
+      );
       return res.data;
     },
   });

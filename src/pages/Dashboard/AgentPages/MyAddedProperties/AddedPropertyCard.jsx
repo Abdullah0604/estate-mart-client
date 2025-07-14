@@ -1,22 +1,20 @@
 import { FaMapMarkerAlt } from "react-icons/fa";
-import image from "../../../../assets/house/property-15.jpg";
 
 const AddedPropertyCard = ({ property, onUpdate, onDelete }) => {
   const {
     title,
     location,
+    priceMin,
+    priceMax,
     agentName,
-    agentImage,
+    agent_image,
+    property_image,
     status,
-    priceRange,
-    minPrice,
-    maxPrice,
   } = property;
-
   return (
     <div className="bg-white rounded-lg shadow p-4 space-y-3">
       <img
-        src={image}
+        src={property_image}
         alt={title}
         className="w-full h-40 object-cover rounded-md"
       />
@@ -28,9 +26,9 @@ const AddedPropertyCard = ({ property, onUpdate, onDelete }) => {
 
       <div className="flex items-center gap-3">
         <img
-          src={agentImage}
+          src={agent_image}
           alt={agentName}
-          className="w-10 h-10 rounded-full"
+          className="w-10 h-10 rounded-full object-cover"
         />
         <span className="text-sm font-medium text-gray-700">{agentName}</span>
       </div>
@@ -50,9 +48,8 @@ const AddedPropertyCard = ({ property, onUpdate, onDelete }) => {
       </div>
 
       <div className="text-sm text-gray-700">
-        <p>Price Range: {priceRange}</p>
-        <p>Min Price: ${minPrice}</p>
-        <p>Max Price: ${maxPrice}</p>
+        <p>Min Price: ৳{priceMin}</p>
+        <p>Max Price: ৳{priceMax}</p>
       </div>
 
       <div className="flex justify-between items-center mt-3 gap-2">
