@@ -90,7 +90,7 @@ const MyAddedProperties = () => {
 
   if (isPending) return <Loader />;
   return (
-    <section className=" md:px-8 lg:px-12 py-10">
+    <section className=" md:px-8 lg:px-6 py-10">
       <h2 className="text-3xl font-bold text-[#077F46] mb-6">
         My Added Properties
       </h2>

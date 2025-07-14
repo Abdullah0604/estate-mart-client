@@ -13,13 +13,16 @@ const AddedPropertyCard = ({ property, onUpdate, onDelete }) => {
   } = property;
   return (
     <div className="bg-white rounded-lg shadow p-4 space-y-3">
-      <img
-        src={property_image}
-        alt={title}
-        className="w-full h-40 object-cover rounded-md"
-      />
+      <div className="min-h-56">
+        <img
+          src={property_image}
+          alt={title}
+          className="w-full h-40 object-cover rounded-md"
+        />
 
-      <h3 className="text-lg font-semibold text-gray-800">{title}</h3>
+        <h3 className="text-lg font-semibold text-gray-800 mt-3">{title}</h3>
+      </div>
+
       <p className="flex items-center text-sm text-gray-600 gap-2">
         <FaMapMarkerAlt /> {location}
       </p>
@@ -33,9 +36,16 @@ const AddedPropertyCard = ({ property, onUpdate, onDelete }) => {
         <span className="text-sm font-medium text-gray-700">{agentName}</span>
       </div>
 
-      <div>
+      <div></div>
+
+      <div className="text-sm text-gray-700">
+        <p>Min Price: ৳{priceMin}</p>
+        <p>Max Price: ৳{priceMax}</p>
+      </div>
+
+      <div className="flex justify-between items-center mt-3 gap-2">
         <span
-          className={`text-xs font-semibold inline-block px-2 py-1 rounded ${
+          className={`text-xs font-semibold inline-block px-4 py-1 rounded-full  ${
             status === "verified"
               ? "bg-green-100 text-green-700"
               : status === "rejected"
@@ -45,18 +55,10 @@ const AddedPropertyCard = ({ property, onUpdate, onDelete }) => {
         >
           {status}
         </span>
-      </div>
-
-      <div className="text-sm text-gray-700">
-        <p>Min Price: ৳{priceMin}</p>
-        <p>Max Price: ৳{priceMax}</p>
-      </div>
-
-      <div className="flex justify-between items-center mt-3 gap-2">
         {status !== "rejected" && (
           <button
             onClick={onUpdate}
-            className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-1 rounded text-sm"
+            className="bg-[#077F46] text-white px-2 text-sm py-1 rounded hover:bg-[#066e3e] transition"
           >
             Update
           </button>

@@ -1,43 +1,33 @@
-import React, { useState } from "react";
-
-const initialProperties = [
-  {
-    id: "1",
-    title: "Modern Villa in Gulshan",
-    location: "Gulshan, Dhaka",
-    agentName: "Faisal Ahmed",
-    agentEmail: "faisal@example.com",
-    priceRange: "$150,000 - $180,000",
-    status: "pending",
-  },
-  {
-    id: "2",
-    title: "Luxury Apartment in Banani",
-    location: "Banani, Dhaka",
-    agentName: "Rima Sultana",
-    agentEmail: "rima@example.com",
-    priceRange: "$120,000 - $140,000",
-    status: "pending",
-  },
-];
+import Loader from "../../../../components/Loader/Loader";
+import useAuth from "../../../../hooks/useAuth";
+import useAxiosSecure from "../../../../hooks/useAxiosSecure";
+import { useQuery } from "@tanstack/react-query";
 
 const ManageProperties = () => {
-  const [properties, setProperties] = useState(initialProperties);
+  const { user } = useAuth();
+  const axiosSecure = useAxiosSecure();
 
-  const handleVerify = (id) => {
-    const updated = properties.map((p) =>
-      p.id === id ? { ...p, status: "verified" } : p
-    );
-    setProperties(updated);
+  const {
+    data: allProperties = [],
+    isPending,
+    // refetch,
+  } = useQuery({
+    queryKey: ["admin-all-agent-properties"],
+    enabled: !!user?.email, // Wait until email is available
+    queryFn: async () => {
+      const res = await axiosSecure.get(`/admin/properties`);
+      return res.data;
+    },
+  });
+  const handleVerify = async (id) => {
+    console.log(id);
   };
 
   const handleReject = (id) => {
-    const updated = properties.map((p) =>
-      p.id === id ? { ...p, status: "rejected" } : p
-    );
-    setProperties(updated);
+    console.log(id);
   };
 
+  if (isPending) return <Loader />;
   return (
     <section className="  xl:px-12 py-10">
       <h2 className="text-3xl font-bold text-[#077F46] mb-6 text-center">
@@ -57,7 +47,7 @@ const ManageProperties = () => {
             </tr>
           </thead>
           <tbody>
-            {properties.map((property) => (
+            {allProperties.map((property) => (
               <tr
                 key={property.id}
                 className="border-b border-gray-200 hover:bg-gray-50 transition"
@@ -66,18 +56,20 @@ const ManageProperties = () => {
                 <td className="px-6 py-4">{property.location}</td>
                 <td className="px-6 py-4">{property.agentName}</td>
                 <td className="px-6 py-4">{property.agentEmail}</td>
-                <td className="px-6 py-4">{property.priceRange}</td>
+                <td className="px-6 py-4">
+                  ৳{property.priceMin} - ৳{property.priceMax}
+                </td>
                 <td className="px-6 py-4">
                   {property.status === "pending" ? (
                     <div className="flex gap-2">
                       <button
-                        onClick={() => handleVerify(property.id)}
+                        onClick={() => handleVerify(property._id)}
                         className="bg-[#077F46] text-white px-3 py-1 rounded hover:bg-[#066e3e] transition"
                       >
                         Verify
                       </button>
                       <button
-                        onClick={() => handleReject(property.id)}
+                        onClick={() => handleReject(property._id)}
                         className="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600 transition"
                       >
                         Reject
@@ -97,7 +89,7 @@ const ManageProperties = () => {
                 </td>
               </tr>
             ))}
-            {properties.length === 0 && (
+            {allProperties.length === 0 && (
               <tr>
                 <td colSpan={6} className="text-center py-6 text-gray-500">
                   No property data available.
