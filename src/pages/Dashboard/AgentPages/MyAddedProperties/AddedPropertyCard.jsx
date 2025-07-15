@@ -1,7 +1,9 @@
 import { FaMapMarkerAlt } from "react-icons/fa";
+import { Link } from "react-router";
 
-const AddedPropertyCard = ({ property, onUpdate, onDelete }) => {
+const AddedPropertyCard = ({ property }) => {
   const {
+    _id,
     title,
     location,
     priceMin,
@@ -56,17 +58,14 @@ const AddedPropertyCard = ({ property, onUpdate, onDelete }) => {
           {status}
         </span>
         {status !== "rejected" && (
-          <button
-            onClick={onUpdate}
-            className="bg-[#077F46] text-white px-2 text-sm py-1 rounded hover:bg-[#066e3e] transition"
-          >
-            Update
-          </button>
+          <Link to={`/agent-dashboard/update-property/${_id}`}>
+            <button className="bg-[#077F46] text-white px-2 text-sm py-1 rounded hover:bg-[#066e3e] transition">
+              Update
+            </button>
+          </Link>
         )}
-        <button
-          onClick={onDelete}
-          className="bg-red-500 hover:bg-red-600 text-white px-4 py-1 rounded text-sm"
-        >
+
+        <button className="bg-red-500 hover:bg-red-600 text-white px-4 py-1 rounded text-sm">
           Delete
         </button>
       </div>

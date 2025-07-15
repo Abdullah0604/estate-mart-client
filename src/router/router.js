@@ -20,6 +20,7 @@ import RequestedOffers from "../pages/Dashboard/AgentPages/RequestedOffers/Reque
 import ManageProperties from "../pages/Dashboard/AdminPages/ManageProperties/ManageProperties.jsx";
 import ManageUsers from "../pages/Dashboard/AdminPages/ManageUsers/ManageUsers.jsx";
 import ManageReviews from "../pages/Dashboard/AdminPages/ManageReviews/ManageReviews.jsx";
+import UpdatePropertyForm from "../pages/Dashboard/AgentPages/MyAddedProperties/UpdatePropertyForm.jsx";
 
 const router = createBrowserRouter([
   // main layout
@@ -71,6 +72,17 @@ const router = createBrowserRouter([
         path: "all-reviews",
         Component: MyReviewsPage,
       },
+    ],
+  },
+  //agent dashboard layout
+  {
+    path: "agent-dashboard",
+    Component: UserDashboard,
+    children: [
+      {
+        path: "profile",
+        Component: Profile,
+      },
       {
         path: "add-property",
         Component: AddPropertyForm,
@@ -80,12 +92,27 @@ const router = createBrowserRouter([
         Component: MyAddedProperties,
       },
       {
+        path: "update-property/:propertyId",
+        Component: UpdatePropertyForm,
+      },
+      {
         path: "sold-properties",
         Component: SoldProperties,
       },
       {
         path: "requested-properties",
         Component: RequestedOffers,
+      },
+    ],
+  },
+  //admin dashboard layout
+  {
+    path: "admin-dashboard",
+    Component: UserDashboard,
+    children: [
+      {
+        path: "profile",
+        Component: Profile,
       },
       {
         path: "manage-properties",
@@ -98,28 +125,6 @@ const router = createBrowserRouter([
       {
         path: "manage-reviews",
         Component: ManageReviews,
-      },
-    ],
-  },
-  //agent dashboard layout
-  {
-    path: "agent-dashboard",
-    Component: AgentDashboard,
-    children: [
-      {
-        path: "profile",
-        Component: Profile,
-      },
-    ],
-  },
-  //admin dashboard layout
-  {
-    path: "admin-dashboard",
-    Component: AdminDashboard,
-    children: [
-      {
-        path: "profile",
-        Component: Profile,
       },
     ],
   },

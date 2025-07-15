@@ -17,8 +17,12 @@ import {
 import { RiBuilding4Line } from "react-icons/ri";
 import Logo from "../components/Logo/Logo";
 import { ToastContainer } from "react-toastify";
+import useAuth from "../hooks/useAuth";
+import Loader from "../components/Loader/Loader";
 
 function UserDashboard() {
+  const { loading } = useAuth();
+  if (loading) return <Loader />;
   return (
     <div className="max-w-[1480px] mx-auto">
       <div className="drawer  lg:drawer-open ">
@@ -118,7 +122,7 @@ function UserDashboard() {
             {/* agent links */}
             <li className="text-base font-semibold border-b-2 border-gray-300/70">
               <NavLink
-                to="/user-dashboard/add-property"
+                to="/agent-dashboard/add-property"
                 className="flex items-center gap-3"
               >
                 <span className="bg-green-700 text-white rounded-full p-2">
@@ -130,7 +134,7 @@ function UserDashboard() {
 
             <li className="text-base font-semibold border-b-2 border-gray-300/70">
               <NavLink
-                to="/user-dashboard/added-properties"
+                to="/agent-dashboard/added-properties"
                 className="flex items-center gap-3"
               >
                 <span className="bg-green-700 text-white rounded-full p-2">
@@ -142,7 +146,7 @@ function UserDashboard() {
 
             <li className="text-base font-semibold border-b-2 border-gray-300/70">
               <NavLink
-                to="/user-dashboard/sold-properties"
+                to="/agent-dashboard/sold-properties"
                 className="flex items-center gap-3"
               >
                 <span className="bg-green-700 text-white rounded-full p-2">
@@ -154,7 +158,7 @@ function UserDashboard() {
 
             <li className="text-base font-semibold border-b-2 border-gray-300/70">
               <NavLink
-                to="/user-dashboard/requested-properties"
+                to="/agent-dashboard/requested-properties"
                 className="flex items-center gap-3"
               >
                 <span className="bg-green-700 text-white rounded-full p-2">
@@ -167,7 +171,7 @@ function UserDashboard() {
             {/* admin pages */}
             <li className="text-base font-semibold border-b-2 border-gray-300/70">
               <NavLink
-                to="/user-dashboard/manage-properties"
+                to="/admin-dashboard/manage-properties"
                 className="flex items-center gap-3"
               >
                 <span className="bg-green-700 text-white rounded-full p-2">
@@ -179,7 +183,7 @@ function UserDashboard() {
 
             <li className="text-base font-semibold border-b-2 border-gray-300/70">
               <NavLink
-                to="/user-dashboard/manage-users"
+                to="/admin-dashboard/manage-users"
                 className="flex items-center gap-3"
               >
                 <span className="bg-green-700 text-white rounded-full p-2">
@@ -191,7 +195,7 @@ function UserDashboard() {
 
             <li className="text-base font-semibold border-b-2 border-gray-300/70">
               <NavLink
-                to="/user-dashboard/manage-reviews"
+                to="/admin-dashboard/manage-reviews"
                 className="flex items-center gap-3"
               >
                 <span className="bg-green-700 text-white rounded-full p-2">

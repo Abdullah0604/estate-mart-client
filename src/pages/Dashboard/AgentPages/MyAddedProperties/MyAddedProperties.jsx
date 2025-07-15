@@ -80,13 +80,6 @@ const MyAddedProperties = () => {
       return res.data;
     },
   });
-  const handleUpdate = () => {
-    console.log("Update clicked");
-  };
-
-  const handleDelete = () => {
-    console.log("Delete clicked");
-  };
 
   if (isPending) return <Loader />;
   return (
@@ -97,12 +90,7 @@ const MyAddedProperties = () => {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
         {addedProperties.map((property, idx) => (
-          <AddedPropertyCard
-            key={idx}
-            property={property}
-            onUpdate={handleUpdate}
-            onDelete={handleDelete}
-          />
+          <AddedPropertyCard key={idx} property={property} />
         ))}
       </div>
     </section>
