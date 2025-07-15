@@ -1,50 +1,78 @@
 // PropertyDetails.jsx
-import React, { useState } from "react";
+import { useState } from "react";
 import {
   FaMapMarkerAlt,
-  FaDollarSign,
-  FaCheckCircle,
   FaHeart,
   FaStar,
   FaEnvelope,
+  FaCheckCircle,
 } from "react-icons/fa";
+import { FiClock } from "react-icons/fi";
+
 import { Dialog } from "@headlessui/react";
 import { toast } from "react-toastify";
-import image from "../../assets/house/property-01.jpg";
+import { useParams } from "react-router";
+import useAuth from "../../hooks/useAuth";
+import useAxiosSecure from "../../hooks/useAxiosSecure";
+import { useQuery } from "@tanstack/react-query";
+import Loader from "../../components/Loader/Loader";
+
+const getDayHourAgo = (dateString) => {
+  const postedTime = new Date(dateString);
+  const now = new Date();
+  const diffMs = now - postedTime;
+
+  const diffHours = Math.floor(diffMs / (1000 * 60 * 60));
+  const diffDays = Math.floor(diffHours / 24);
+
+  if (diffDays >= 1) {
+    return diffDays === 1 ? "Posted 1 day ago" : `Posted ${diffDays} days ago`;
+  }
+
+  if (diffHours >= 1) {
+    return diffHours === 1
+      ? "Posted 1 hour ago"
+      : `Posted ${diffHours} hours ago`;
+  }
+
+  return "Posted just now";
+};
 
 const PropertyDetails = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const { user } = useAuth();
+  const axiosSecure = useAxiosSecure();
+  const { propertyId } = useParams();
 
-  // Fake property and agent data (replace with real data later)
-  const property = {
-    id: "1",
-    image: "https://via.placeholder.com/800x600",
-    location: "Gulshan, Dhaka",
-    price: "$150,000",
-    verified: true,
-    title: "Luxury Family Apartment",
-    description:
-      "A modern and spacious 3-bedroom apartment located in the heart of Gulshan with easy access to all amenities and public transport.",
-    agent: {
-      name: "John Doe",
-      email: "john.doe@example.com",
-      image: "https://via.placeholder.com/100",
+  const {
+    data: property = [],
+    isPending,
+    // refetch,
+  } = useQuery({
+    queryKey: ["all-properties"],
+    enabled: !!user?.email, // Wait until email is available
+    queryFn: async () => {
+      const res = await axiosSecure.get(`/properties/${propertyId}`);
+      return res.data;
     },
-    reviews: [
-      {
-        name: "Alice Smith",
-        image: "https://via.placeholder.com/40",
-        comment: "Great property and easy buying process! Highly recommend.",
-      },
-      {
-        name: "Bob Johnson",
-        image: "https://via.placeholder.com/40",
-        comment:
-          "Agent was super helpful, the apartment matched the listing exactly.",
-      },
-    ],
-  };
+  });
+  const {
+    title,
+    description,
+    location,
+    priceMin,
+    priceMax,
+    agentName,
+    agentEmail,
+    status,
+    createdAt,
+    property_image,
+    agent_image,
+  } = property;
 
+  console.log(property);
+
+  if (isPending) return <Loader />;
   return (
     <section className="px-4 md:px-12 lg:px-24 py-12 pt-32">
       {/* Top Section */}
@@ -52,8 +80,8 @@ const PropertyDetails = () => {
         {/* Left: Image */}
         <div>
           <img
-            src={image}
-            alt={property.title}
+            src={property_image}
+            alt={title}
             className="w-full max-h-[450px] object-cover rounded-lg"
           />
         </div>
@@ -61,48 +89,49 @@ const PropertyDetails = () => {
         {/* Right: Agent + Info */}
         <div className="space-y-4">
           {/* Agent Info */}
+          <p className="font-medium">Agent Info:</p>
           <div className="border border-gray-200 py-7 px-4 rounded-lg flex items-center gap-4 bg-white shadow">
             <img
-              src={property.agent.image}
-              alt={property.agent.name}
+              src={agent_image}
+              alt={agentName}
               className="w-16 h-16 rounded-full object-cover"
             />
             <div>
               <h4 className="text-lg font-semibold text-gray-800">
-                {property.agent.name}
+                {agentName}
               </h4>
               <p className="text-sm text-gray-600 flex items-center gap-2">
-                <FaEnvelope /> {property.agent.email}
+                <FaEnvelope /> {agentEmail}
               </p>
             </div>
           </div>
 
           {/* Property Info */}
-          <div className="flex items-center justify-between">
-            <p className="text-2xl font-bold text-[#077F46]">
-              {property.price}
-            </p>
-            <span
-              className={`text-sm px-3 py-1 rounded-full font-medium ${
-                property.verified
-                  ? "bg-green-100 text-green-700"
-                  : "bg-yellow-100 text-yellow-700"
-              }`}
-            >
-              {property.verified ? "Verified" : "Pending"}
-            </span>
-          </div>
-
-          <p className="text-gray-600 flex items-center gap-2">
-            <FaMapMarkerAlt /> {property.location}
+          <p className="text-gray-600 text-xs flex items-center gap-1">
+            <FiClock className="text-gray-500" />
+            {getDayHourAgo(createdAt)}
           </p>
 
-          <h2 className="text-2xl font-semibold text-gray-800">
-            {property.title}
-          </h2>
+          <div className="flex items-center justify-between">
+            <p className="text-2xl font-bold text-[#077F46]">
+              {priceMin} - {priceMax}(BDT)
+            </p>
+            <p
+              className={`text-xs font-medium inline-flex items-center gap-1 px-2 py-1 rounded-full mb-3  bg-green-100 text-green-700              
+              `}
+            >
+              <FaCheckCircle /> {status}
+            </p>
+          </div>
 
-          <p className="text-gray-700 leading-relaxed">
-            {property.description}
+          <p className="text-gray-600 flex items-center gap-2 text-sm">
+            <FaMapMarkerAlt /> {location}
+          </p>
+
+          <h2 className="text-2xl font-semibold text-gray-800">{title}</h2>
+
+          <p className="text-gray-700 leading-relaxed text-sm ">
+            {description}
           </p>
 
           <div className="flex items-center justify-between mt-4">
@@ -124,8 +153,8 @@ const PropertyDetails = () => {
         <h3 className="text-2xl font-semibold text-gray-800 mb-6">
           User Reviews
         </h3>
-        <div className="space-y-4">
-          {property.reviews.map((review, i) => (
+        {/* <div className="space-y-4">
+          {reviews.map((review, i) => (
             <div
               key={i}
               className="bg-white p-4 py-7 rounded-lg shadow flex items-start gap-4"
@@ -143,7 +172,7 @@ const PropertyDetails = () => {
               </div>
             </div>
           ))}
-        </div>
+        </div> */}
       </div>
 
       {/* Review Modal */}

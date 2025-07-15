@@ -12,8 +12,8 @@ function errorAlert(title, text) {
   Swal.fire({
     title: title,
     text: text,
-    icon: "success",
-    confirmButtonText: "Great!",
+    icon: "error",
+    confirmButtonText: "OK",
   });
 }
 

@@ -2,6 +2,8 @@ import Loader from "../../../../components/Loader/Loader";
 import useAuth from "../../../../hooks/useAuth";
 import useAxiosSecure from "../../../../hooks/useAxiosSecure";
 import { useQuery } from "@tanstack/react-query";
+import { errorAlert, successAlert } from "../../../alerts/alerts";
+import Swal from "sweetalert2";
 
 const ManageProperties = () => {
   const { user } = useAuth();
@@ -10,7 +12,7 @@ const ManageProperties = () => {
   const {
     data: allProperties = [],
     isPending,
-    // refetch,
+    refetch,
   } = useQuery({
     queryKey: ["admin-all-agent-properties"],
     enabled: !!user?.email, // Wait until email is available
@@ -20,11 +22,63 @@ const ManageProperties = () => {
     },
   });
   const handleVerify = async (id) => {
-    console.log(id);
+    const confirm = await Swal.fire({
+      title: "Are you sure?",
+      text: "Do you want to verify this property?",
+      icon: "question",
+      showCancelButton: true,
+      confirmButtonColor: "#16a34a", // green
+      cancelButtonColor: "#d33",
+      confirmButtonText: "Yes, Verify!",
+    });
+
+    if (!confirm.isConfirmed) return;
+
+    try {
+      const result = await axiosSecure.patch(
+        `/admin/properties/${id}?status=verified`
+      );
+
+      if (result.data?.modifiedCount > 0) {
+        successAlert("Verified!", "Property has been successfully verified.");
+        refetch();
+      } else {
+        errorAlert("No Changes!", "This property might already be verified.");
+      }
+    } catch (error) {
+      console.error("Verify Error:", error);
+      errorAlert("Error!", "Failed to verify property.");
+    }
   };
 
-  const handleReject = (id) => {
-    console.log(id);
+  const handleReject = async (id) => {
+    const confirm = await Swal.fire({
+      title: "Are you sure?",
+      text: "Do you want to reject this property?",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#d33",
+      cancelButtonColor: "#3085d6",
+      confirmButtonText: "Yes, Reject!",
+    });
+
+    if (!confirm.isConfirmed) return;
+
+    try {
+      const result = await axiosSecure.patch(
+        `/admin/properties/${id}?status=rejected`
+      );
+
+      if (result.data?.modifiedCount > 0) {
+        successAlert("Rejected!", "Property has been rejected successfully.");
+        refetch();
+      } else {
+        errorAlert("No Changes!", "This property might already be rejected.");
+      }
+    } catch (error) {
+      console.error("Reject Error:", error);
+      errorAlert("Error!", "Failed to reject property.");
+    }
   };
 
   if (isPending) return <Loader />;
@@ -49,7 +103,7 @@ const ManageProperties = () => {
           <tbody>
             {allProperties.map((property) => (
               <tr
-                key={property.id}
+                key={property._id}
                 className="border-b border-gray-200 hover:bg-gray-50 transition"
               >
                 <td className="px-6 py-4 font-medium">{property.title}</td>

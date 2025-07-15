@@ -1,64 +1,32 @@
-import { useState } from "react";
 import { FaSearch } from "react-icons/fa";
 import PropertyCard from "./PropertyCard";
+import useAxiosSecure from "../../hooks/useAxiosSecure";
+import useAuth from "../../hooks/useAuth";
+import { useQuery } from "@tanstack/react-query";
+import Loader from "../../components/Loader/Loader";
+import { useState } from "react";
 
 // Reusable Advertisement Card Component
 
 const AllProperties = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [sortOrder, setSortOrder] = useState("asc");
+  const axiosSecure = useAxiosSecure();
+  const { user } = useAuth();
+  const {
+    data: verifiedProperties = [],
+    isPending,
+    // refetch,
+  } = useQuery({
+    queryKey: ["all-properties"],
+    enabled: !!user?.email, // Wait until email is available
+    queryFn: async () => {
+      const res = await axiosSecure.get("/properties/verified");
+      return res.data;
+    },
+  });
 
-  const properties = [
-    {
-      id: 1,
-      title: "Luxury Villa in Gulshan",
-      image: "https://i.ibb.co/GvJxZbd/house1.jpg",
-      location: "Gulshan, Dhaka",
-      agentName: "Sadia Ahmed",
-      agentImage: "https://i.pravatar.cc/150?img=23",
-      price: 450000,
-      status: "verified",
-    },
-    {
-      id: 2,
-      title: "Modern Apartment in Dhanmondi",
-      image: "https://i.ibb.co/Ytc0BtZ/house2.jpg",
-      location: "Dhanmondi, Dhaka",
-      agentName: "Tanvir Hossain",
-      agentImage: "https://i.pravatar.cc/150?img=34",
-      price: 300000,
-      status: "verified",
-    },
-    {
-      id: 3,
-      title: "Commercial Plot in Banani",
-      image: "https://i.ibb.co/pdjLdJx/house3.jpg",
-      location: "Banani, Dhaka",
-      agentName: "Jannat Ara",
-      agentImage: "https://i.pravatar.cc/150?img=25",
-      price: 600000,
-      status: "verified",
-    },
-    {
-      id: 4,
-      title: "Cottage in Sylhet",
-      image: "https://i.ibb.co/58XzHhL/house4.jpg",
-      location: "Sylhet",
-      agentName: "Sabbir Khan",
-      agentImage: "https://i.pravatar.cc/150?img=20",
-      price: 200000,
-      status: "verified",
-    },
-  ];
-
-  const filtered = properties
-    .filter((property) =>
-      property.location.toLowerCase().includes(searchTerm.toLowerCase())
-    )
-    .sort((a, b) =>
-      sortOrder === "asc" ? a.price - b.price : b.price - a.price
-    );
-
+  if (isPending) return <Loader />;
   return (
     <section className="py-28 px-4  bg-gray-50">
       <div className="text-center mb-14">
@@ -95,9 +63,11 @@ const AllProperties = () => {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-        {filtered.map((property) => (
-          <PropertyCard key={property.id} {...property} />
-        ))}
+        {verifiedProperties.length > 0
+          ? verifiedProperties.map((property) => (
+              <PropertyCard key={property.id} property={property} />
+            ))
+          : ""}
       </div>
     </section>
   );

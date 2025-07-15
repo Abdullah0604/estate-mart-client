@@ -36,7 +36,7 @@ const router = createBrowserRouter([
         Component: AllProperties,
       },
       {
-        path: "property-details",
+        path: "property-details/:propertyId",
         Component: PropertyDetails,
       },
 
