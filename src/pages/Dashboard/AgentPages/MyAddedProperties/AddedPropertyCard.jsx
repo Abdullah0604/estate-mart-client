@@ -1,7 +1,7 @@
 import { FaMapMarkerAlt } from "react-icons/fa";
 import { Link } from "react-router";
 
-const AddedPropertyCard = ({ property }) => {
+const AddedPropertyCard = ({ property, handleDelete }) => {
   const {
     _id,
     title,
@@ -13,6 +13,7 @@ const AddedPropertyCard = ({ property }) => {
     property_image,
     status,
   } = property;
+
   return (
     <div className="bg-white rounded-lg shadow p-4 space-y-3">
       <div className="min-h-56">
@@ -65,7 +66,10 @@ const AddedPropertyCard = ({ property }) => {
           </Link>
         )}
 
-        <button className="bg-red-500 hover:bg-red-600 text-white px-4 py-1 rounded text-sm">
+        <button
+          onClick={() => handleDelete(_id)}
+          className="bg-red-500 hover:bg-red-600 text-white px-4 py-1 rounded text-sm"
+        >
           Delete
         </button>
       </div>
