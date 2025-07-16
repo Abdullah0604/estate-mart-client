@@ -1,43 +1,46 @@
-import React, { useState } from "react";
-
-import { toast } from "react-toastify";
+import { useQuery } from "@tanstack/react-query";
+import useAuth from "../../../../hooks/useAuth";
+import useAxiosSecure from "../../../../hooks/useAxiosSecure";
 import ReviewCard from "./ReviewCard";
+import { confirmAlert, errorAlert, successAlert } from "../../../alerts/alerts";
+import Loader from "../../../../components/Loader/Loader";
 
-// Dummy reviews (replace with fetched data)
-const dummyReviews = [
-  {
-    id: "rev1",
-    reviewerName: "Tania Rahman",
-    reviewerEmail: "tania@example.com",
-    reviewerImage: "https://i.pravatar.cc/150?img=11",
-    reviewText: "The property was exactly as described. Great experience!",
-  },
-  {
-    id: "rev2",
-    reviewerName: "Fahim Karim",
-    reviewerEmail: "fahim@example.com",
-    reviewerImage: "https://i.pravatar.cc/150?img=22",
-    reviewText:
-      "Loved the agent's responsiveness and the location was perfect.",
-  },
-  {
-    id: "rev3",
-    reviewerName: "Anika Jahan",
-    reviewerEmail: "anika@example.com",
-    reviewerImage: "https://i.pravatar.cc/150?img=33",
-    reviewText: "Smooth process and excellent service. Highly recommended!",
-  },
-];
-
+// "/all/reviews"
 const ManageReviews = () => {
-  const [reviews, setReviews] = useState(dummyReviews);
+  const { user } = useAuth();
+  const axiosSecure = useAxiosSecure();
+  const {
+    data: reviews = [],
+    refetch,
+    isPending,
+  } = useQuery({
+    queryKey: ["reviews", user?.email],
+    enabled: !!user?.email,
+    queryFn: async () => {
+      const res = await axiosSecure.get("/all/reviews");
+      return res.data;
+    },
+  });
+  const handleDelete = async (id) => {
+    console.log("Delete review with id:", id);
+    const result = await confirmAlert(
+      "You won't be able to revert this!",
+      "Yes, delete it"
+    );
 
-  const handleDelete = (id) => {
-    const updated = reviews.filter((r) => r.id !== id);
-    setReviews(updated);
-    toast.success("Review deleted successfully");
-    // Also call backend to remove review from both admin & user collection
+    if (!result.isConfirmed) return; // user canceled
+    const res = await axiosSecure.delete(`/reviews/${id}`);
+    console.log(res);
+    if (res.data.deletedCount) {
+      // Optionally show an error alert or toast here
+      successAlert("Deleted!", "Review deleted successfully");
+      refetch();
+    } else {
+      errorAlert("Not Found!", "Review not found or already deleted");
+    }
   };
+
+  if (isPending) return <Loader />;
 
   return (
     <section className="px-4 md:px-8 lg:px-12 py-10">

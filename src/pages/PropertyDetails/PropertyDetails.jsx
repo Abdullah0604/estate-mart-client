@@ -18,6 +18,7 @@ import useAxiosSecure from "../../hooks/useAxiosSecure";
 import { useQuery } from "@tanstack/react-query";
 import Loader from "../../components/Loader/Loader";
 import useSaveDataToDB from "../../hooks/useSaveData";
+import { confirmAlert, errorAlert, successAlert } from "../alerts/alerts";
 
 const getDayHourAgo = (dateString) => {
   const postedTime = new Date(dateString);
@@ -96,14 +97,10 @@ const PropertyDetails = () => {
   console.log(property);
 
   const onSubmit = async (data) => {
-    const result = await Swal.fire({
-      title: "Are you sure?",
-      text: "Do you want to submit this review?",
-      icon: "question",
-      showCancelButton: true,
-      confirmButtonText: "Yes, submit",
-      cancelButtonText: "Cancel",
-    });
+    const result = await confirmAlert(
+      "Do you want to submit this review?",
+      "Yes, submit"
+    );
 
     if (!result.isConfirmed) return; // user canceled
     const reviewData = {
@@ -120,23 +117,18 @@ const PropertyDetails = () => {
     // save review in database
     saveReviewInDB(reviewData, {
       onSuccess: () => {
-        Swal.fire({
-          title: "Success!",
-          text: "Your review has been submitted.",
-          icon: "success",
-          confirmButtonText: "Great!",
-        });
+        successAlert("Success!", "Your review has been submitted.");
+
         setIsOpen(false);
         reset();
         refetchReviews();
       },
       onError: (error) => {
-        Swal.fire({
-          title: "Error!",
-          text: "Failed to submit your review. Please try again later.",
-          icon: "error",
-          confirmButtonText: "OK",
-        });
+        errorAlert(
+          "Error!",
+          "Failed to submit your review. Please try again later."
+        );
+
         console.error("Review submission error:", error);
       },
     });

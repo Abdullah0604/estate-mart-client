@@ -1,8 +1,36 @@
 import React from "react";
 import { FaTrash, FaUserTie, FaClock } from "react-icons/fa";
 
+const getDayHourAgo = (dateString) => {
+  const postedTime = new Date(dateString);
+  const now = new Date();
+  const diffMs = now - postedTime;
+
+  const diffMinutes = Math.floor(diffMs / (1000 * 60));
+  const diffHours = Math.floor(diffMinutes / 60);
+  const diffDays = Math.floor(diffHours / 24);
+
+  if (diffDays >= 1) {
+    return diffDays === 1 ? "Posted 1 day ago" : `Posted ${diffDays} days ago`;
+  }
+
+  if (diffHours >= 1) {
+    return diffHours === 1
+      ? "Posted 1 hour ago"
+      : `Posted ${diffHours} hours ago`;
+  }
+
+  if (diffMinutes >= 1) {
+    return diffMinutes === 1
+      ? "Posted 1 minute ago"
+      : `Posted ${diffMinutes} minutes ago`;
+  }
+
+  return "Posted just now";
+};
+
 const ReviewCard = ({ review, onDelete }) => {
-  const { id, propertyTitle, agentName, reviewTime, description } = review;
+  const { _id, propertyTitle, agentName, reviewTime, description } = review;
 
   return (
     <div className="bg-white p-5 rounded-lg shadow-md space-y-2 flex flex-col justify-between">
@@ -11,12 +39,12 @@ const ReviewCard = ({ review, onDelete }) => {
         <FaUserTie /> Agent: {agentName}
       </p>
       <p className="flex items-center gap-2 text-sm text-gray-500">
-        <FaClock /> {reviewTime}
+        <FaClock /> {getDayHourAgo(reviewTime)}
       </p>
       <p className="text-gray-700 text-sm">{description}</p>
 
       <button
-        onClick={() => onDelete(id)}
+        onClick={() => onDelete(_id)}
         className="mt-2 inline-flex items-center gap-2 bg-red-100 text-red-600 text-sm font-medium px-4 py-2 rounded hover:bg-red-200 transition"
       >
         <FaTrash /> Delete Review

@@ -16,5 +16,15 @@ function errorAlert(title, text) {
     confirmButtonText: "OK",
   });
 }
+function confirmAlert(text, btnText) {
+  return Swal.fire({
+    title: "Are you sure?",
+    text: text,
+    icon: "warning",
+    showCancelButton: true,
+    confirmButtonText: btnText,
+    cancelButtonText: "Cancel",
+  });
+}
 
-export { successAlert, errorAlert };
+export { successAlert, errorAlert, confirmAlert };
