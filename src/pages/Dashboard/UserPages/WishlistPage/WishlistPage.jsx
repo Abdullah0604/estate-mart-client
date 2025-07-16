@@ -1,4 +1,4 @@
-import React from "react";
+import { useNavigate } from "react-router";
 import WishlistCard from "./WishlistCard";
 import { useQuery } from "@tanstack/react-query";
 import useAuth from "../../../../hooks/useAuth";
@@ -9,6 +9,8 @@ import { confirmAlert, errorAlert, successAlert } from "../../../alerts/alerts";
 const WishlistPage = () => {
   const { user } = useAuth();
   const axiosSecure = useAxiosSecure();
+  const navigate = useNavigate();
+
   const {
     data: wishlists = [],
     isPending,
@@ -40,9 +42,12 @@ const WishlistPage = () => {
     }
   };
 
-  const handleOffer = (item) => {
-    console.log("Make offer for property with item:", item);
-    // offer logic here
+  const handleMakeOffer = (item) => {
+    navigate("/user-dashboard/make-offer", {
+      state: {
+        ...item, // Pass full property data
+      },
+    });
   };
 
   if (isPending) return <Loader />;
@@ -52,15 +57,28 @@ const WishlistPage = () => {
         Your Wishlist
       </h2>
 
-      <div className="space-y-6 ">
-        {wishlists.map((item) => (
-          <WishlistCard
-            key={item._id}
-            property={item}
-            onRemove={() => handleRemove(item._id)}
-            onOffer={() => handleOffer(item)}
-          />
-        ))}
+      <div className="space-y-6">
+        {wishlists.length > 0 ? (
+          wishlists.map((item) => (
+            <WishlistCard
+              key={item._id}
+              property={item}
+              onRemove={() => handleRemove(item._id)}
+              onOffer={() => handleMakeOffer(item)}
+            />
+          ))
+        ) : (
+          <div className="text-center py-10 text-gray-600">
+            <p className="text-lg font-semibold flex items-center justify-center gap-2">
+              <span>🤔</span>
+              You haven't added any properties to your wishlist yet.
+            </p>
+            <p className="text-sm mt-2">
+              Explore properties and click on "Add to Wishlist" to save your
+              favorites!
+            </p>
+          </div>
+        )}
       </div>
     </div>
   );

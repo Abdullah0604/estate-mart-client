@@ -1,5 +1,4 @@
-import React from "react";
-import { FaCheckCircle, FaTimesCircle } from "react-icons/fa";
+import { FaCheckCircle } from "react-icons/fa";
 
 const WishlistCard = ({ property, onRemove, onOffer }) => {
   const {

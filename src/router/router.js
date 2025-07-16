@@ -21,6 +21,7 @@ import ManageProperties from "../pages/Dashboard/AdminPages/ManageProperties/Man
 import ManageUsers from "../pages/Dashboard/AdminPages/ManageUsers/ManageUsers.jsx";
 import ManageReviews from "../pages/Dashboard/AdminPages/ManageReviews/ManageReviews.jsx";
 import UpdatePropertyForm from "../pages/Dashboard/AgentPages/MyAddedProperties/UpdatePropertyForm.jsx";
+import MakeOfferForm from "../pages/Dashboard/UserPages/MakeOfferForm/MakeOfferForm.jsx";
 
 const router = createBrowserRouter([
   // main layout
@@ -63,6 +64,10 @@ const router = createBrowserRouter([
       {
         path: "wishlist",
         Component: WishlistPage,
+      },
+      {
+        path: "make-offer",
+        Component: MakeOfferForm,
       },
       {
         path: "properties-bought",
