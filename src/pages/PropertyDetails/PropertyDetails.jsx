@@ -47,8 +47,10 @@ const PropertyDetails = () => {
   const axiosSecure = useAxiosSecure();
   const { propertyId } = useParams();
   console.log(propertyId);
-  const { mutateAsync: saveReviewInDB, isLoading } =
+  const { mutate: saveReviewInDB, isLoading: reviewLoading } =
     useSaveDataToDB("/reviews");
+  const { mutate: saveWishlistInDB, isLoading: wishlistLoading } =
+    useSaveDataToDB("/wishlists");
 
   const { data: property = {}, isPending } = useQuery({
     queryKey: ["property", propertyId],
@@ -134,10 +136,60 @@ const PropertyDetails = () => {
     });
   };
 
-  if (isPending) return <Loader />;
+  const handleWishlist = async () => {
+    const wishlistInfo = {
+      propertyId: property?._id,
+      title,
+      property_image,
+      location,
+      priceMin,
+      priceMax,
+      status,
+      agentName,
+      agentEmail,
+      agent_image,
+      userName: user?.displayName,
+      userEmail: user?.email,
+      userImage: user?.photoURL,
+      addedAt: new Date().toISOString(),
+    };
+    const res = await confirmAlert(
+      "Do you want to wishlist this property?",
+      "Yes"
+    );
+    if (!res.isConfirmed) return;
 
+    saveWishlistInDB(wishlistInfo, {
+      onSuccess: (data) => {
+        if (data?.insertedId) {
+          // Property successfully wishlisted
+          successAlert("Wishlisted!", "Property added to your wishlist.");
+        } else {
+          errorAlert("Failed!", data?.message || "Something went wrong.");
+        }
+      },
+      onError: (err) => {
+        // Specific error when property already exists in wishlist
+        if (err.response?.status === 409) {
+          errorAlert(
+            "Already Added!",
+            "This property is already in your wishlist."
+          );
+        } else {
+          // Fallback for other server/client/network errors
+          errorAlert("Error!", "Failed to save property to wishlist.");
+          console.error("Wishlist Error:", err);
+        }
+      },
+    });
+
+    console.log(wishlistInfo);
+  };
+
+  if (isPending) return <Loader />;
   if (reviewPending) return <Loader />;
-  if (isLoading) return <Loader />;
+  if (reviewLoading) return <Loader />;
+  if (wishlistLoading) return <Loader />;
   return (
     <section className="px-4 md:px-12 lg:px-24 py-12 pt-32">
       {/* Top Section */}
@@ -200,12 +252,15 @@ const PropertyDetails = () => {
           </p>
 
           <div className="flex items-center justify-between mt-4">
-            <button className="flex items-center gap-2 bg-white border border-[#077F46] text-[#077F46] px-4 py-2 rounded-lg hover:bg-[#077F46]/10 transition">
+            <button
+              onClick={handleWishlist}
+              className="flex items-center gap-2 bg-white border border-[#077F46] text-[#077F46] px-4 py-2 rounded-lg hover:bg-[#077F46]/10 transition text-sm"
+            >
               <FaHeart /> Wishlist
             </button>
             <button
               onClick={() => setIsOpen(true)}
-              className="flex items-center gap-2 bg-[#077F46] text-white px-4 py-2 rounded-lg hover:bg-[#066e3e] transition"
+              className="flex items-center gap-2 bg-[#077F46] text-white px-4 py-2 rounded-lg hover:bg-[#066e3e] transition text-sm"
             >
               <FaStar /> Add Review
             </button>
