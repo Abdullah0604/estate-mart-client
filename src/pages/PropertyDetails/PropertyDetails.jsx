@@ -6,16 +6,18 @@ import {
   FaStar,
   FaEnvelope,
   FaCheckCircle,
+  FaRegCommentDots,
 } from "react-icons/fa";
 import { FiClock } from "react-icons/fi";
-
+import { useForm } from "react-hook-form";
 import { Dialog } from "@headlessui/react";
-import { toast } from "react-toastify";
+import Swal from "sweetalert2";
 import { useParams } from "react-router";
 import useAuth from "../../hooks/useAuth";
 import useAxiosSecure from "../../hooks/useAxiosSecure";
 import { useQuery } from "@tanstack/react-query";
 import Loader from "../../components/Loader/Loader";
+import useSaveDataToDB from "../../hooks/useSaveData";
 
 const getDayHourAgo = (dateString) => {
   const postedTime = new Date(dateString);
@@ -43,19 +45,33 @@ const PropertyDetails = () => {
   const { user } = useAuth();
   const axiosSecure = useAxiosSecure();
   const { propertyId } = useParams();
+  console.log(propertyId);
+  const { mutateAsync: saveReviewInDB, isLoading } =
+    useSaveDataToDB("/reviews");
 
-  const {
-    data: property = [],
-    isPending,
-    // refetch,
-  } = useQuery({
-    queryKey: ["all-properties"],
-    enabled: !!user?.email, // Wait until email is available
+  const { data: property = {}, isPending } = useQuery({
+    queryKey: ["property", propertyId],
+    enabled: !!propertyId,
     queryFn: async () => {
       const res = await axiosSecure.get(`/properties/${propertyId}`);
       return res.data;
     },
   });
+
+  const {
+    data: reviews = [],
+    refetch: refetchReviews,
+    isPending: reviewPending,
+  } = useQuery({
+    queryKey: ["reviews", propertyId],
+    enabled: !!propertyId,
+    queryFn: async () => {
+      const res = await axiosSecure.get(`/reviews/property/${propertyId}`);
+      return res.data;
+    },
+  });
+  console.log(property);
+  console.log(reviews);
   const {
     title,
     description,
@@ -70,9 +86,66 @@ const PropertyDetails = () => {
     agent_image,
   } = property;
 
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors },
+  } = useForm();
+
   console.log(property);
 
+  const onSubmit = async (data) => {
+    const result = await Swal.fire({
+      title: "Are you sure?",
+      text: "Do you want to submit this review?",
+      icon: "question",
+      showCancelButton: true,
+      confirmButtonText: "Yes, submit",
+      cancelButtonText: "Cancel",
+    });
+
+    if (!result.isConfirmed) return; // user canceled
+    const reviewData = {
+      propertyId: propertyId, // reference to property
+      propertyTitle: title,
+      agentName: agentName,
+      userEmail: user.email,
+      userName: user.displayName,
+      userImage: user.photoURL, // optional
+      reviewText: data.review,
+      reviewTime: new Date().toISOString(),
+    };
+
+    // save review in database
+    saveReviewInDB(reviewData, {
+      onSuccess: () => {
+        Swal.fire({
+          title: "Success!",
+          text: "Your review has been submitted.",
+          icon: "success",
+          confirmButtonText: "Great!",
+        });
+        setIsOpen(false);
+        reset();
+        refetchReviews();
+      },
+      onError: (error) => {
+        Swal.fire({
+          title: "Error!",
+          text: "Failed to submit your review. Please try again later.",
+          icon: "error",
+          confirmButtonText: "OK",
+        });
+        console.error("Review submission error:", error);
+      },
+    });
+  };
+
   if (isPending) return <Loader />;
+
+  if (reviewPending) return <Loader />;
+  if (isLoading) return <Loader />;
   return (
     <section className="px-4 md:px-12 lg:px-24 py-12 pt-32">
       {/* Top Section */}
@@ -153,26 +226,37 @@ const PropertyDetails = () => {
         <h3 className="text-2xl font-semibold text-gray-800 mb-6">
           User Reviews
         </h3>
-        {/* <div className="space-y-4">
-          {reviews.map((review, i) => (
-            <div
-              key={i}
-              className="bg-white p-4 py-7 rounded-lg shadow flex items-start gap-4"
-            >
-              <img
-                src={review.image}
-                alt={review.name}
-                className="w-12 h-12 rounded-full object-cover"
-              />
-              <div>
-                <h4 className="text-sm font-semibold text-gray-800">
-                  {review.name}
-                </h4>
-                <p className="text-gray-600 text-sm">{review.comment}</p>
+
+        {reviews.length > 0 ? (
+          <div className="space-y-4">
+            {reviews.map((review, i) => (
+              <div
+                key={i}
+                className="bg-white p-4 py-7 rounded-lg shadow flex items-start gap-4"
+              >
+                <img
+                  src={review.userImage}
+                  alt={review.userName}
+                  className="w-12 h-12 rounded-full object-cover"
+                />
+                <div>
+                  <h4 className="text-sm font-semibold text-gray-800">
+                    {review.userName}
+                  </h4>
+                  <p className="text-gray-600 text-sm">{review.reviewText}</p>
+                </div>
               </div>
-            </div>
-          ))}
-        </div> */}
+            ))}
+          </div>
+        ) : (
+          <div className="flex flex-col items-center justify-center gap-3 bg-yellow-50 border border-yellow-300 text-yellow-800 px-4 py-16 rounded-lg shadow-sm">
+            <FaRegCommentDots size={32} className="mt-1" />
+            <p className="text-sm max-w-[500px] mx-auto text-center">
+              No reviews have been submitted yet. If you liked the property,
+              please consider leaving a review!
+            </p>
+          </div>
+        )}
       </div>
 
       {/* Review Modal */}
@@ -188,31 +272,30 @@ const PropertyDetails = () => {
             <Dialog.Title className="text-lg font-semibold mb-4 text-gray-800">
               Add Your Review
             </Dialog.Title>
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                toast.success("Review submitted successfully!");
-                setIsOpen(false);
-              }}
-              className="space-y-4"
-            >
+
+            <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
               <input
                 type="text"
                 readOnly
-                value="Alice Smith"
+                value={user?.displayName || "User Name"}
                 className="w-full border px-3 py-2 rounded-lg text-gray-600"
               />
               <input
                 type="email"
                 readOnly
-                value="alice@example.com"
+                value={user?.email || "user@example.com"}
                 className="w-full border px-3 py-2 rounded-lg text-gray-600"
               />
               <textarea
-                required
+                {...register("review", { required: "Review is required" })}
                 placeholder="Write your review..."
-                className="w-full h-24 border px-3 py-2 rounded-lg resize-none"
-              ></textarea>
+                className={`w-full h-24 border px-3 py-2 rounded-lg resize-none ${
+                  errors.review ? "border-red-500" : ""
+                }`}
+              />
+              {errors.review && (
+                <p className="text-red-500 text-sm">{errors.review.message}</p>
+              )}
               <div className="text-right">
                 <button
                   type="submit"
