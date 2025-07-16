@@ -1,40 +1,51 @@
 import React from "react";
 import WishlistCard from "./WishlistCard";
+import { useQuery } from "@tanstack/react-query";
+import useAuth from "../../../../hooks/useAuth";
+import useAxiosSecure from "../../../../hooks/useAxiosSecure";
+import Loader from "../../../../components/Loader/Loader";
+import { confirmAlert, errorAlert, successAlert } from "../../../alerts/alerts";
 
 const WishlistPage = () => {
-  const fakeWishlist = [
-    {
-      id: 1,
-      image: "https://i.ibb.co/3S9pD7k/home1.jpg",
-      title: "Luxury Villa in Gulshan",
-      location: "Gulshan, Dhaka",
-      agentName: "John Doe",
-      agentImage: "https://i.ibb.co/ZK5cMzT/user.png",
-      price: "15,00,000",
-      status: "verified",
+  const { user } = useAuth();
+  const axiosSecure = useAxiosSecure();
+  const {
+    data: wishlists = [],
+    isPending,
+    refetch,
+  } = useQuery({
+    queryKey: ["wishlists", user?.email],
+    enabled: !!user?.email,
+    queryFn: async () => {
+      const res = await axiosSecure.get(`/wishlists?email=${user?.email}`);
+      return res.data;
     },
-    {
-      id: 2,
-      image: "https://i.ibb.co/3BLr7YX/home2.jpg",
-      title: "Modern Apartment",
-      location: "Banani, Dhaka",
-      agentName: "Sarah Ali",
-      agentImage: "https://i.ibb.co/ZK5cMzT/user.png",
-      price: "10,00,000",
-      status: "pending",
-    },
-  ];
+  });
+  const handleRemove = async (id) => {
+    console.log("Delete wishlist with id:", id);
+    const result = await confirmAlert(
+      "You won't be able to revert this!",
+      "Yes, delete it"
+    );
 
-  const handleRemove = (id) => {
-    console.log("Remove property with id:", id);
-    // remove logic here
+    if (!result.isConfirmed) return; // user canceled
+    const res = await axiosSecure.delete(`/wishlists/${id}`);
+    console.log(res);
+    if (res.data.deletedCount) {
+      // Optionally show an error alert or toast here
+      successAlert("Deleted!", "Review deleted successfully");
+      refetch();
+    } else {
+      errorAlert("Not Found!", "Review not found or already deleted");
+    }
   };
 
-  const handleOffer = (id) => {
-    console.log("Make offer for property with id:", id);
+  const handleOffer = (item) => {
+    console.log("Make offer for property with item:", item);
     // offer logic here
   };
 
+  if (isPending) return <Loader />;
   return (
     <div className="max-w-6xl mx-auto py-10">
       <h2 className="text-3xl font-bold text-[#077F46] mb-6 text-center">
@@ -42,12 +53,12 @@ const WishlistPage = () => {
       </h2>
 
       <div className="space-y-6 ">
-        {fakeWishlist.map((item) => (
+        {wishlists.map((item) => (
           <WishlistCard
-            key={item.id}
+            key={item._id}
             property={item}
-            onRemove={() => handleRemove(item.id)}
-            onOffer={() => handleOffer(item.id)}
+            onRemove={() => handleRemove(item._id)}
+            onOffer={() => handleOffer(item)}
           />
         ))}
       </div>

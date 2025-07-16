@@ -2,13 +2,22 @@ import React from "react";
 import { FaCheckCircle, FaTimesCircle } from "react-icons/fa";
 
 const WishlistCard = ({ property, onRemove, onOffer }) => {
-  const { image, title, location, agentName, agentImage, price, status } =
-    property;
+  const {
+    _id,
+    title,
+    property_image,
+    location,
+    priceMin,
+    priceMax,
+    status,
+    agentName,
+    agent_image,
+  } = property;
 
   return (
     <div className="bg-white rounded-lg shadow-md p-4 flex flex-col sm:flex-row gap-6">
       <img
-        src={image}
+        src={property_image}
         alt={title}
         className="w-full sm:w-48 h-36 object-cover rounded-md"
       />
@@ -19,21 +28,23 @@ const WishlistCard = ({ property, onRemove, onOffer }) => {
 
         <div className="flex items-center gap-2 mt-1">
           <img
-            src={agentImage}
+            src={agent_image}
             alt={agentName}
             className="w-6 h-6 rounded-full object-cover"
           />
           <span className="text-sm text-gray-600">{agentName}</span>
         </div>
 
-        <p className="text-sm text-gray-600">Price: ${price}</p>
+        <p className="text-sm text-gray-600">
+          Price: {priceMin} - {priceMax} (BDT)
+        </p>
 
         <p
-          className={`inline-flex items-center gap-1 text-sm font-medium ${
-            status === "verified" ? "text-green-600" : "text-yellow-600"
-          }`}
+          className={`inline-flex items-center gap-1 text-sm font-medium 
+             text-green-600 
+          `}
         >
-          {status === "verified" ? <FaCheckCircle /> : <FaTimesCircle />}
+          <FaCheckCircle />
           {status}
         </p>
       </div>
@@ -41,13 +52,13 @@ const WishlistCard = ({ property, onRemove, onOffer }) => {
       <div className="flex flex-col justify-between gap-2 sm:items-end">
         <button
           onClick={onOffer}
-          className="bg-[#077F46] text-white px-4 py-1 rounded hover:bg-[#066e3e]"
+          className="bg-[#077F46] text-white px-4 py-1 rounded hover:bg-[#066e3e] duration-300"
         >
           Make Offer
         </button>
         <button
           onClick={onRemove}
-          className="bg-red-600  text-white px-7 py-1 rounded hover:bg-[#066e3e]"
+          className="bg-red-600  text-white px-7 py-1 rounded hover:bg-red-700 duration-300"
         >
           Remove
         </button>
