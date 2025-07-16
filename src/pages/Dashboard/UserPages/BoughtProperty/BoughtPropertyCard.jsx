@@ -8,30 +8,34 @@ import {
 
 const BoughtPropertyCard = ({ property, onPay }) => {
   const {
-    id,
-    image,
+    _id,
+    property_image,
     title,
-    location,
+    propertyLocation,
     agentName,
-    offeredAmount,
+
+    offerAmount,
     status,
-    transactionId,
   } = property;
 
   return (
     <div className="bg-white shadow-md rounded-lg overflow-hidden flex flex-col">
-      <img src={image} alt={title} className="w-full h-48 object-cover" />
+      <img
+        src={property_image}
+        alt={title}
+        className="w-full h-48 object-cover"
+      />
       <div className="p-4 flex-1 flex flex-col justify-between gap-2">
         <h3 className="text-lg font-bold text-[#077F46]">{title}</h3>
         <p className="text-gray-600 flex items-center gap-1 text-sm">
-          <FaMapMarkerAlt /> {location}
+          <FaMapMarkerAlt /> {propertyLocation}
         </p>
         <p className="text-gray-600 flex items-center gap-1 text-sm">
           <FaUserTie /> Agent: {agentName}
         </p>
         <p className="text-gray-700 text-sm">
           Offered:{" "}
-          <span className="font-semibold text-[#077F46]">${offeredAmount}</span>
+          <span className="font-semibold text-[#077F46]">${offerAmount}</span>
         </p>
 
         <div className="mt-2">
@@ -40,10 +44,15 @@ const BoughtPropertyCard = ({ property, onPay }) => {
               Status: Pending
             </span>
           )}
+          {status === "rejected" && (
+            <span className="text-red-600 text-sm font-semibold">
+              Status: rejected
+            </span>
+          )}
 
           {status === "accepted" && (
             <button
-              onClick={() => onPay(id)}
+              onClick={() => onPay(_id)}
               className="w-full mt-2 bg-[#077F46] hover:bg-[#066e3e] text-white py-2 rounded-md flex justify-center items-center gap-2"
             >
               <FaMoneyBillWave />
@@ -54,10 +63,7 @@ const BoughtPropertyCard = ({ property, onPay }) => {
           {status === "bought" && (
             <div className="text-green-600 text-sm font-semibold flex flex-col gap-1">
               <div className="flex items-center gap-1">
-                <FaCheckCircle /> Status: Bought
-              </div>
-              <div className="text-xs text-gray-600">
-                TXN ID: {transactionId}
+                <FaCheckCircle /> Status: {status}
               </div>
             </div>
           )}

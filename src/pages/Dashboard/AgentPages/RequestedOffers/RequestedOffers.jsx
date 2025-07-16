@@ -1,61 +1,88 @@
-import React, { useState } from "react";
-
-const initialOffers = [
-  {
-    id: "1",
-    propertyTitle: "Modern Villa",
-    location: "Gulshan, Dhaka",
-    buyerName: "Sarah Ahmed",
-    buyerEmail: "sarah@example.com",
-    offeredPrice: "$120,000",
-    status: "pending",
-    propertyId: "p1",
-  },
-  {
-    id: "2",
-    propertyTitle: "Modern Villa",
-    location: "Gulshan, Dhaka",
-    buyerName: "Rafi Khan",
-    buyerEmail: "rafi@example.com",
-    offeredPrice: "$125,000",
-    status: "pending",
-    propertyId: "p1",
-  },
-  {
-    id: "3",
-    propertyTitle: "City Apartment",
-    location: "Banani, Dhaka",
-    buyerName: "Faria Rahman",
-    buyerEmail: "faria@example.com",
-    offeredPrice: "$95,000",
-    status: "pending",
-    propertyId: "p2",
-  },
-];
+import { useQuery } from "@tanstack/react-query";
+import useAuth from "../../../../hooks/useAuth";
+import useAxiosSecure from "../../../../hooks/useAxiosSecure";
+import Loader from "../../../../components/Loader/Loader";
+import { confirmAlert, errorAlert, successAlert } from "../../../alerts/alerts";
 
 const RequestedOffers = () => {
-  const [offers, setOffers] = useState(initialOffers);
+  const { user } = useAuth();
+  const axiosSecure = useAxiosSecure();
 
-  const handleAccept = (offerId, propertyId) => {
-    const updatedOffers = offers.map((offer) => {
-      if (offer.propertyId === propertyId) {
-        if (offer.id === offerId) {
-          return { ...offer, status: "accepted" };
-        } else {
-          return { ...offer, status: "rejected" };
-        }
-      }
-      return offer;
-    });
-    setOffers(updatedOffers);
-  };
+  const {
+    data: offeredProperties = [],
+    isPending,
+    refetch,
+  } = useQuery({
+    queryKey: ["offered-properties", user?.email],
+    enabled: !!user?.email,
+    queryFn: async () => {
+      const res = await axiosSecure.get(`/agent/offers?email=${user?.email}`);
+      return res.data;
+    },
+  });
 
-  const handleReject = (offerId) => {
-    const updatedOffers = offers.map((offer) =>
-      offer.id === offerId ? { ...offer, status: "rejected" } : offer
+  const handleAccept = async (offerId, propertyId) => {
+    const result = await confirmAlert(
+      "Do you want to accept this offer? Others will be rejected.",
+      "Yes, accept"
     );
-    setOffers(updatedOffers);
+
+    if (!result.isConfirmed) return;
+
+    try {
+      const res = await axiosSecure.patch(
+        `/offers/${offerId}?status=accepted`,
+        {
+          propertyId,
+        }
+      );
+
+      if (res.data.success) {
+        successAlert("Offer Accepted", res.data.message);
+        refetch();
+      } else {
+        errorAlert("Failed", res.data.message || "Something went wrong");
+      }
+    } catch (err) {
+      errorAlert(
+        "Error",
+        err.response?.data?.message || "Failed to accept offer"
+      );
+      console.error(err);
+    }
   };
+
+  const handleReject = async (offerId, propertyId) => {
+    const result = await confirmAlert(
+      "Are you sure you want to reject this offer?",
+      "Yes, reject"
+    );
+
+    console.log(result.isConfirmed);
+    if (!result.isConfirmed) return;
+
+    try {
+      const res = await axiosSecure.patch(
+        `/offers/${offerId}?status=rejected`,
+        { propertyId }
+      );
+
+      if (res.data.success) {
+        successAlert("Offer Rejected", res.data.message);
+        refetch();
+      } else {
+        errorAlert("Failed", res.data.message || "Something went wrong");
+      }
+    } catch (err) {
+      errorAlert(
+        "Error",
+        err.response?.data?.message || "Failed to reject offer"
+      );
+      console.error(err);
+    }
+  };
+
+  if (isPending) return <Loader />;
 
   return (
     <section className=" md:px-8 lg:px-12 py-10">
@@ -76,29 +103,33 @@ const RequestedOffers = () => {
             </tr>
           </thead>
           <tbody>
-            {offers.map((offer) => (
+            {offeredProperties.map((offer) => (
               <tr
-                key={offer.id}
+                key={offer._id}
                 className="border-b border-gray-200 hover:bg-gray-50 transition"
               >
-                <td className="px-6 py-4 font-medium">{offer.propertyTitle}</td>
-                <td className="px-6 py-4">{offer.location}</td>
+                <td className="px-6 py-4 font-medium">{offer.title}</td>
+                <td className="px-6 py-4">{offer.propertyLocation}</td>
                 <td className="px-6 py-4">{offer.buyerName}</td>
                 <td className="px-6 py-4">{offer.buyerEmail}</td>
                 <td className="px-6 py-4 font-semibold text-[#077F46]">
-                  {offer.offeredPrice}
+                  {offer.offerAmount} <span className="text-[10px]">(BDT)</span>
                 </td>
                 <td className="px-6 py-4">
                   {offer.status === "pending" ? (
                     <div className="flex gap-2">
                       <button
-                        onClick={() => handleAccept(offer.id, offer.propertyId)}
+                        onClick={() =>
+                          handleAccept(offer._id, offer.propertyId)
+                        }
                         className="bg-[#077F46] text-white px-3 py-1 rounded hover:bg-[#066e3e] transition"
                       >
                         Accept
                       </button>
                       <button
-                        onClick={() => handleReject(offer.id)}
+                        onClick={() =>
+                          handleReject(offer._id, offer.propertyId)
+                        }
                         className="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600 transition"
                       >
                         Reject
@@ -118,7 +149,7 @@ const RequestedOffers = () => {
                 </td>
               </tr>
             ))}
-            {offers.length === 0 && (
+            {offeredProperties.length === 0 && (
               <tr>
                 <td colSpan={6} className="text-center py-6 text-gray-500">
                   No offer data found.
