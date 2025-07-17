@@ -11,8 +11,12 @@ import SocialLogin from "../shared/SocialLogin.jsx";
 import Swal from "sweetalert2";
 import { fbRegisterError } from "../form-utils/firebaseErrors.js";
 import useSaveDataToDB from "../../../hooks/useSaveData.jsx";
+import { useState } from "react";
+import Loader from "../../../components/Loader/Loader.jsx";
 
 const Register = () => {
+  const [imageUploading, setImageUploading] = useState(false);
+
   const { setUser, createUser, updateUserProfile, setLoading } = useAuth();
   const { mutate: saveUser } = useSaveDataToDB("/users");
   const navigate = useNavigate();
@@ -38,64 +42,73 @@ const Register = () => {
     imageData.append("file", image);
     imageData.append("upload_preset", "first_upload_image_cloudinary");
     imageData.append("cloud_name", import.meta.env.VITE_cloudinary_key);
+    setImageUploading(true);
+    try {
+      const cloudinaryRes = await axios.post(
+        ` https://api.cloudinary.com/v1_1/${
+          import.meta.env.VITE_cloudinary_key
+        }/image/upload`,
+        imageData
+      );
 
-    const cloudinaryRes = await axios.post(
-      ` https://api.cloudinary.com/v1_1/${
-        import.meta.env.VITE_cloudinary_key
-      }/image/upload`,
-      imageData
-    );
-
-    createUser(data?.email, data?.password)
-      .then((result) => {
-        updateUserProfile(data?.name, cloudinaryRes?.data?.url).then(() => {
-          const user = result.user;
-          setUser({
-            ...result.user,
-            displayName: data?.name,
-            photoURL: cloudinaryRes?.data?.url,
-          });
-
-          // save user info in database
-          const userInfo = {
-            name: user?.displayName,
-            email: user?.email,
-            image: user?.photoURL,
-            role: "user",
-            isVerified: false,
-            isFraud: false,
-            createdAt: new Date(
-              Number(user?.metadata?.createdAt)
-            ).toISOString(),
-            last_loggedAt: new Date(
-              Number(user?.metadata?.lastLoginAt)
-            ).toISOString(),
-          };
-
-          saveUser(userInfo);
-          console.log(result.user);
-          setLoading(false);
-          if (result.user) {
-            Swal.fire({
-              title: "Welcome To Estate Mart!",
-              text: "Your account has been created!",
-              icon: "success",
+      setImageUploading(false);
+      createUser(data?.email, data?.password)
+        .then((result) => {
+          updateUserProfile(data?.name, cloudinaryRes?.data?.url).then(() => {
+            const user = result.user;
+            setUser({
+              ...result.user,
+              displayName: data?.name,
+              photoURL: cloudinaryRes?.data?.url,
             });
-          }
+
+            // save user info in database
+            const userInfo = {
+              uid: user?.uid,
+              name: user?.displayName,
+              email: user?.email,
+              image: user?.photoURL,
+              role: "user",
+              isVerified: false,
+              isFraud: false,
+              createdAt: new Date(
+                Number(user?.metadata?.createdAt)
+              ).toISOString(),
+              last_loggedAt: new Date(
+                Number(user?.metadata?.lastLoginAt)
+              ).toISOString(),
+            };
+
+            saveUser(userInfo);
+            console.log(result.user);
+            setLoading(false);
+            if (result.user) {
+              Swal.fire({
+                title: "Welcome To Estate Mart!",
+                text: "Your account has been created!",
+                icon: "success",
+              });
+            }
+          });
+          console.log(cloudinaryRes.data?.url);
+          navigate("/");
+        })
+        .catch((error) => {
+          // console.log(error.message);
+          fbRegisterError(error);
+          setLoading(false);
         });
-        navigate("/");
-      })
-      .catch((error) => {
-        // console.log(error.message);
-        fbRegisterError(error);
-        setLoading(false);
-      });
-    console.log(cloudinaryRes.data?.url);
+    } catch (error) {
+      setImageUploading(false); // stop spinner if error
+      toast.error("Image upload failed. Please try again.");
+      return;
+    }
+
     console.log("Form data:", data);
     console.log("Form image:", data.image[0]);
     // toast.success("Registration successful (demo)");
   };
-
+  if (imageUploading) return <Loader />;
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-100 pt-24 my-16">
       <div className="bg-white rounded-xl shadow-lg flex flex-col md:flex-row w-full max-w-5xl overflow-hidden">

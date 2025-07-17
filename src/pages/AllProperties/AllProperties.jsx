@@ -47,14 +47,14 @@ const AllProperties = () => {
             placeholder="Search by location..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#077F46]"
+            className="w-full text-sm pl-10 pr-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#077F46]"
           />
         </div>
         <div>
           <select
             value={sortOrder}
             onChange={(e) => setSortOrder(e.target.value)}
-            className="border border-gray-300 py-2 px-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#077F46]"
+            className="border text-sm border-gray-300 py-2 px-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#077F46]"
           >
             <option value="asc">Price: Low to High</option>
             <option value="desc">Price: High to Low</option>
@@ -62,13 +62,24 @@ const AllProperties = () => {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-        {verifiedProperties.length > 0
-          ? verifiedProperties.map((property) => (
-              <PropertyCard key={property.id} property={property} />
-            ))
-          : ""}
-      </div>
+      {verifiedProperties.length > 0 ? (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          {verifiedProperties.map((property) => (
+            <PropertyCard key={property.id} property={property} />
+          ))}
+        </div>
+      ) : (
+        <div className="w-full py-12">
+          <div className="mx-auto  bg-gray-100 border border-gray-300 rounded-xl p-16 text-center shadow-md">
+            <h2 className="text-xl font-semibold text-gray-700 mb-2">
+              No Verified Properties
+            </h2>
+            <p className="text-gray-500">
+              Please check back later or explore other categories.
+            </p>
+          </div>
+        </div>
+      )}
     </section>
   );
 };

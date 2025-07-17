@@ -6,8 +6,11 @@ import Swal from "sweetalert2";
 import useSaveDataToDB from "../../../../hooks/useSaveData";
 import { errorAlert, successAlert } from "../../../alerts/alerts";
 import Loader from "../../../../components/Loader/Loader";
+import { useState } from "react";
 
 const AddPropertyForm = () => {
+  const [imageUploading, setImageUploading] = useState(false);
+
   const { user } = useAuth();
   const { mutate: savePropertyData, isPending } =
     useSaveDataToDB("/properties");
@@ -19,6 +22,7 @@ const AddPropertyForm = () => {
   } = useForm();
 
   const onSubmit = async (data) => {
+    setImageUploading(true);
     try {
       const image = data.image[0];
       const imageData = new FormData();
@@ -32,6 +36,7 @@ const AddPropertyForm = () => {
         }/image/upload`,
         imageData
       );
+      setImageUploading(false);
       if (!cloudinaryRes?.data?.url) {
         errorAlert(
           "Image Upload Failed",
@@ -77,6 +82,7 @@ const AddPropertyForm = () => {
     }
   };
 
+  if (imageUploading) return <Loader />;
   if (isPending) return <Loader />;
   return (
     <section className="py-10 md:px-12 lg:px-10">
@@ -103,6 +109,7 @@ const AddPropertyForm = () => {
             register={register}
             required
             error={errors.title}
+            placeholder="property title"
           />
 
           {/* Property Location */}
@@ -112,6 +119,7 @@ const AddPropertyForm = () => {
             register={register}
             required
             error={errors.location}
+            placeholder="Dhanmondi, Dhaka"
           />
 
           {/* Description */}
@@ -121,6 +129,7 @@ const AddPropertyForm = () => {
               {...register("description", {
                 required: "Description is required",
               })}
+              placeholder="write property description in here"
               className="w-full mt-1 border border-gray-300 px-4 py-2 rounded-md h-[80px] resize-none focus:outline-none focus:ring-2 focus:ring-[#077F46]"
             ></textarea>
             {errors.description && (
@@ -171,6 +180,7 @@ const AddPropertyForm = () => {
             register={register}
             required
             error={errors.priceMin}
+            placeholder="120000(BDT)"
           />
 
           <FormInput
@@ -180,6 +190,7 @@ const AddPropertyForm = () => {
             register={register}
             required
             error={errors.priceMax}
+            placeholder="130000(BDT)"
           />
 
           {/* Submit Button */}
