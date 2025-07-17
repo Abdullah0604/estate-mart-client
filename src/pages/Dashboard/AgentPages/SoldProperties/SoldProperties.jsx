@@ -1,30 +1,27 @@
 import React from "react";
-
-const fakeSoldProperties = [
-  {
-    title: "Modern Luxury Villa",
-    location: "Gulshan, Dhaka",
-    buyerEmail: "buyer1@example.com",
-    buyerName: "Sarah Ahmed",
-    soldPrice: "$120,000",
-  },
-  {
-    title: "Elegant Apartment",
-    location: "Banani, Dhaka",
-    buyerEmail: "buyer2@example.com",
-    buyerName: "Rafi Khan",
-    soldPrice: "$95,000",
-  },
-  {
-    title: "Family Duplex",
-    location: "Dhanmondi, Dhaka",
-    buyerEmail: "buyer3@example.com",
-    buyerName: "Faria Rahman",
-    soldPrice: "$150,000",
-  },
-];
+import useAuth from "../../../../hooks/useAuth";
+import useAxiosSecure from "../../../../hooks/useAxiosSecure";
+import Loader from "../../../../components/Loader/Loader";
+import { useQuery } from "@tanstack/react-query";
 
 const SoldProperties = () => {
+  // /agent/sold-properties
+  const { user } = useAuth();
+  const axiosSecure = useAxiosSecure();
+
+  const { data: soldProperties = [], isPending } = useQuery({
+    queryKey: ["sold-properties", user.email],
+    enabled: !!user.email,
+    queryFn: async () => {
+      const res = await axiosSecure.get(
+        `/agent/sold-properties?email=${user.email}`
+      );
+      return res.data;
+    },
+  });
+
+  if (isPending) return <Loader />;
+
   return (
     <section className=" xl:px-16  py-10">
       <h2 className="text-3xl font-bold text-[#077F46] mb-6">
@@ -43,21 +40,21 @@ const SoldProperties = () => {
             </tr>
           </thead>
           <tbody>
-            {fakeSoldProperties.map((property, idx) => (
+            {soldProperties.map((property) => (
               <tr
-                key={idx}
+                key={property._id}
                 className="border-b border-gray-200 hover:bg-gray-50 transition"
               >
                 <td className="px-6 py-4 font-medium">{property.title}</td>
-                <td className="px-6 py-4">{property.location}</td>
+                <td className="px-6 py-4">{property.propertyLocation}</td>
                 <td className="px-6 py-4">{property.buyerName}</td>
                 <td className="px-6 py-4">{property.buyerEmail}</td>
                 <td className="px-6 py-4 font-semibold text-[#077F46]">
-                  {property.soldPrice}
+                  ${property.offerAmount}
                 </td>
               </tr>
             ))}
-            {fakeSoldProperties.length === 0 && (
+            {soldProperties.length === 0 && (
               <tr>
                 <td colSpan={5} className="px-6 py-6 text-center text-gray-500">
                   No sold properties found.

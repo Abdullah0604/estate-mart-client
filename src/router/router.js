@@ -9,7 +9,7 @@ import PropertyDetails from "../pages/PropertyDetails/PropertyDetails";
 import UserDashboard from "../layouts/UserDashboard";
 import AdminDashboard from "../layouts/AdminDashboard.jsx";
 import AgentDashboard from "../layouts/AgentDashboard.jsx";
-import Profile from "../pages/shared-components/MyProfile";
+// import Profile from "../pages/shared-components/MyProfile";
 import WishlistPage from "../pages/Dashboard/UserPages/WishlistPage/WishlistPage.jsx";
 import PropertyBoughtPage from "../pages/Dashboard/UserPages/BoughtProperty/PropertyBoughtPage.jsx";
 import MyReviewsPage from "../pages/Dashboard/UserPages/ReviewPage/MyReviewsPage.jsx";
@@ -23,6 +23,7 @@ import ManageReviews from "../pages/Dashboard/AdminPages/ManageReviews/ManageRev
 import UpdatePropertyForm from "../pages/Dashboard/AgentPages/MyAddedProperties/UpdatePropertyForm.jsx";
 import MakeOfferForm from "../pages/Dashboard/UserPages/MakeOfferForm/MakeOfferForm.jsx";
 import Payment from "../pages/Dashboard/UserPages/Payment/Payment.jsx";
+import Profile from "../pages/shared-components/Profile.jsx";
 
 const router = createBrowserRouter([
   // main layout
