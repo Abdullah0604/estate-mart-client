@@ -111,7 +111,7 @@ const ManageProperties = () => {
                 <td className="px-6 py-4">{property.agentName}</td>
                 <td className="px-6 py-4">{property.agentEmail}</td>
                 <td className="px-6 py-4">
-                  ৳{property.priceMin} - ৳{property.priceMax}
+                  ${property.priceMin} - ${property.priceMax}
                 </td>
                 <td className="px-6 py-4">
                   {property.status === "pending" ? (

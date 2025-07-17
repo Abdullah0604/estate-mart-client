@@ -35,7 +35,7 @@ const WishlistCard = ({ property, onRemove, onOffer }) => {
         </div>
 
         <p className="text-sm text-gray-600">
-          Price: {priceMin} - {priceMax} (BDT)
+          Price: ${priceMin} - ${priceMax}
         </p>
 
         <p

@@ -5,6 +5,7 @@ import {
   FaMoneyBillWave,
   FaCheckCircle,
 } from "react-icons/fa";
+import { Link } from "react-router";
 
 const BoughtPropertyCard = ({ property, onPay }) => {
   const {
@@ -13,7 +14,6 @@ const BoughtPropertyCard = ({ property, onPay }) => {
     title,
     propertyLocation,
     agentName,
-
     offerAmount,
     status,
   } = property;
@@ -44,6 +44,11 @@ const BoughtPropertyCard = ({ property, onPay }) => {
               Status: Pending
             </span>
           )}
+          {status === "accepted" && (
+            <span className=" text-green-700  text-sm font-semibold">
+              Status: accepted
+            </span>
+          )}
           {status === "rejected" && (
             <span className="text-red-600 text-sm font-semibold">
               Status: rejected
@@ -51,13 +56,15 @@ const BoughtPropertyCard = ({ property, onPay }) => {
           )}
 
           {status === "accepted" && (
-            <button
-              onClick={() => onPay(_id)}
-              className="w-full mt-2 bg-[#077F46] hover:bg-[#066e3e] text-white py-2 rounded-md flex justify-center items-center gap-2"
-            >
-              <FaMoneyBillWave />
-              Pay Now
-            </button>
+            <Link to={`/user-dashboard/payment/${_id}`}>
+              <button
+                onClick={() => onPay(_id)}
+                className="w-full mt-2 bg-[#077F46] hover:bg-[#066e3e] text-white py-2 rounded-md flex justify-center items-center gap-2"
+              >
+                <FaMoneyBillWave />
+                Pay Now
+              </button>
+            </Link>
           )}
 
           {status === "bought" && (

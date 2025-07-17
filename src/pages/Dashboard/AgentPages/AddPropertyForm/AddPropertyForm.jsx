@@ -180,7 +180,7 @@ const AddPropertyForm = () => {
             register={register}
             required
             error={errors.priceMin}
-            placeholder="120000(BDT)"
+            placeholder="120000(USD)"
           />
 
           <FormInput
@@ -190,7 +190,7 @@ const AddPropertyForm = () => {
             register={register}
             required
             error={errors.priceMax}
-            placeholder="130000(BDT)"
+            placeholder="130000(USD)"
           />
 
           {/* Submit Button */}

@@ -10,11 +10,11 @@ function MainLayout() {
   if (loading) return <Loader />;
   return (
     <div>
+      <ToastContainer position="top-center" />
       <div>
         <Navbar />
       </div>
       <div className="max-w-[1480px] mx-auto  min-h-[100vh]   ">
-        <ToastContainer position="top-center" />
         <Outlet />
       </div>
       <div>

@@ -231,7 +231,7 @@ const PropertyDetails = () => {
 
           <div className="flex items-center justify-between">
             <p className="text-2xl font-bold text-[#077F46]">
-              {priceMin} - {priceMax}(BDT)
+              ${priceMin} - ${priceMax}
             </p>
             <p
               className={`text-xs font-medium inline-flex items-center gap-1 px-2 py-1 rounded-full mb-3  bg-green-100 text-green-700              

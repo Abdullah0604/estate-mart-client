@@ -161,7 +161,7 @@ const ManageUsers = () => {
 
                     {/* Role/Fraud display */}
                     <td className="px-4 py-3 text-center capitalize">
-                      {user.isFraud ? "Fraud" : user.role}
+                      {user.role}
                     </td>
 
                     {/* Make Admin */}

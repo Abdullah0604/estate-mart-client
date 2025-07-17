@@ -29,7 +29,7 @@ const PropertyCard = ({ property }) => {
       <div className="p-4">
         <div className="flex justify-between items-center">
           <h3 className="text-[#077F46] text-lg font-bold mb-1 flex items-center ">
-            ৳{priceMin} - {priceMax}
+            ${priceMin} - {priceMax}
           </h3>
           <p
             className={`text-xs font-medium inline-flex items-center gap-1 px-2 py-1 rounded-full mb-3 ${

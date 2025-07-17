@@ -22,6 +22,7 @@ import ManageUsers from "../pages/Dashboard/AdminPages/ManageUsers/ManageUsers.j
 import ManageReviews from "../pages/Dashboard/AdminPages/ManageReviews/ManageReviews.jsx";
 import UpdatePropertyForm from "../pages/Dashboard/AgentPages/MyAddedProperties/UpdatePropertyForm.jsx";
 import MakeOfferForm from "../pages/Dashboard/UserPages/MakeOfferForm/MakeOfferForm.jsx";
+import Payment from "../pages/Dashboard/UserPages/Payment/Payment.jsx";
 
 const router = createBrowserRouter([
   // main layout
@@ -76,6 +77,10 @@ const router = createBrowserRouter([
       {
         path: "all-reviews",
         Component: MyReviewsPage,
+      },
+      {
+        path: "payment/:offeredPropertyId",
+        Component: Payment,
       },
     ],
   },
