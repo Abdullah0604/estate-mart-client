@@ -9,11 +9,7 @@ import {
   FaDollarSign,
   FaEnvelopeOpenText,
 } from "react-icons/fa";
-import {
-  MdManageAccounts,
-  MdOutlinePeopleAlt,
-  MdReviews,
-} from "react-icons/md";
+import { MdOutlinePeopleAlt, MdReviews } from "react-icons/md";
 import { RiBuilding4Line } from "react-icons/ri";
 import Logo from "../components/Logo/Logo";
 import { ToastContainer } from "react-toastify";
@@ -72,10 +68,7 @@ function UserDashboard() {
             <Logo />
 
             <li className="text-base font-semibold border-b-2 border-gray-300/70 mt-5">
-              <NavLink
-                to="/user-dashboard/profile"
-                className="flex items-center gap-3"
-              >
+              <NavLink to="/profile" className="flex items-center gap-3">
                 <span className="bg-green-700 text-white rounded-full p-2">
                   <FaUserCircle size={20} />
                 </span>
@@ -116,92 +109,6 @@ function UserDashboard() {
                   <FaStar size={20} />
                 </span>
                 All Reviews
-              </NavLink>
-            </li>
-
-            {/* agent links */}
-            <li className="text-base font-semibold border-b-2 border-gray-300/70">
-              <NavLink
-                to="/agent-dashboard/add-property"
-                className="flex items-center gap-3"
-              >
-                <span className="bg-green-700 text-white rounded-full p-2">
-                  <FaPlus size={20} />
-                </span>
-                Add Property
-              </NavLink>
-            </li>
-
-            <li className="text-base font-semibold border-b-2 border-gray-300/70">
-              <NavLink
-                to="/agent-dashboard/added-properties"
-                className="flex items-center gap-3"
-              >
-                <span className="bg-green-700 text-white rounded-full p-2">
-                  <FaList size={20} />
-                </span>
-                Added Properties
-              </NavLink>
-            </li>
-
-            <li className="text-base font-semibold border-b-2 border-gray-300/70">
-              <NavLink
-                to="/agent-dashboard/sold-properties"
-                className="flex items-center gap-3"
-              >
-                <span className="bg-green-700 text-white rounded-full p-2">
-                  <FaDollarSign size={20} />
-                </span>
-                Sold Properties
-              </NavLink>
-            </li>
-
-            <li className="text-base font-semibold border-b-2 border-gray-300/70">
-              <NavLink
-                to="/agent-dashboard/requested-properties"
-                className="flex items-center gap-3"
-              >
-                <span className="bg-green-700 text-white rounded-full p-2">
-                  <FaEnvelopeOpenText size={20} />
-                </span>
-                Requested Properties
-              </NavLink>
-            </li>
-
-            {/* admin pages */}
-            <li className="text-base font-semibold border-b-2 border-gray-300/70">
-              <NavLink
-                to="/admin-dashboard/manage-properties"
-                className="flex items-center gap-3"
-              >
-                <span className="bg-green-700 text-white rounded-full p-2">
-                  <RiBuilding4Line size={20} />
-                </span>
-                Manage Properties
-              </NavLink>
-            </li>
-
-            <li className="text-base font-semibold border-b-2 border-gray-300/70">
-              <NavLink
-                to="/admin-dashboard/manage-users"
-                className="flex items-center gap-3"
-              >
-                <span className="bg-green-700 text-white rounded-full p-2">
-                  <MdOutlinePeopleAlt size={20} />
-                </span>
-                Manage Users
-              </NavLink>
-            </li>
-
-            <li className="text-base font-semibold border-b-2 border-gray-300/70">
-              <NavLink
-                to="/admin-dashboard/manage-reviews"
-                className="flex items-center gap-3"
-              >
-                <span className="bg-green-700 text-white rounded-full p-2">
-                  <MdReviews size={20} />
-                </span>
-                Manage Reviews
               </NavLink>
             </li>
           </ul>

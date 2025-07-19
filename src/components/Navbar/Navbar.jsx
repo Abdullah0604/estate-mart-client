@@ -12,11 +12,13 @@ import {
 } from "react-icons/fa";
 import Logo from "../Logo/Logo";
 import useAuth from "../../hooks/useAuth";
+import useUserRole from "../../hooks/useUserRole";
 
 function Navbar() {
   const [isOpenMenu, setIsOpenMenu] = useState(false);
   const navigate = useNavigate();
   const { user, logoutUser } = useAuth();
+  const { role } = useUserRole();
   console.log(user);
   const handleCloseMenu = () => {
     setIsOpenMenu(false);
@@ -40,10 +42,30 @@ function Navbar() {
         </NavLink>
       </li>
 
-      {user && (
+      {user && role === "user" && (
         <li onClick={handleCloseMenu} className="font-medium">
           <NavLink
             to="/user-dashboard"
+            className="flex items-center gap-2 px-3 py-2 lg:text-base text-sm md:text-md"
+          >
+            <FaTachometerAlt /> Dashboard
+          </NavLink>
+        </li>
+      )}
+      {user && role === "agent" && (
+        <li onClick={handleCloseMenu} className="font-medium">
+          <NavLink
+            to="/agent-dashboard"
+            className="flex items-center gap-2 px-3 py-2 lg:text-base text-sm md:text-md"
+          >
+            <FaTachometerAlt /> Dashboard
+          </NavLink>
+        </li>
+      )}
+      {user && role === "admin" && (
+        <li onClick={handleCloseMenu} className="font-medium">
+          <NavLink
+            to="/admin-dashboard"
             className="flex items-center gap-2 px-3 py-2 lg:text-base text-sm md:text-md"
           >
             <FaTachometerAlt /> Dashboard

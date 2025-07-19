@@ -54,7 +54,7 @@ const statData = [
   },
   {
     icon: <FaClock className="text-green-700 mx-auto mb-2" size={28} />,
-    value: "20+",
+    value: "15+",
     title: "Years Experience",
     description:
       "Two decades of expertise navigating changing market conditions successfully.",
@@ -87,28 +87,20 @@ const WhyChooseUs = () => {
           <ul className="space-y-6">
             {listData.map((list) => (
               <ListItem
+                key={list.title}
                 icon={list.icon}
                 title={list.title}
                 description={list.description}
               />
             ))}
           </ul>
-
-          {/* Buttons */}
-          <div className="flex flex-col sm:flex-row gap-4 mt-8">
-            <button className="bg-[#077F46] text-white px-6 py-2 rounded-lg font-medium hover:bg-[#066e3e] transition">
-              Learn More About Us
-            </button>
-            <button className="border border-[#077F46] text-gray-800 px-6 py-2 rounded-lg font-medium hover:bg-[#077F46]/10 transition">
-              Contact Our Team
-            </button>
-          </div>
         </div>
 
         {/* Right Stats Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           {statData.map((stat) => (
             <StatCard
+              key={stat.title}
               icon={stat.icon}
               value={stat.value}
               title={stat.title}

@@ -12,13 +12,14 @@ import { FiClock } from "react-icons/fi";
 import { useForm } from "react-hook-form";
 import { Dialog } from "@headlessui/react";
 import Swal from "sweetalert2";
-import { useParams } from "react-router";
+import { Navigate, useParams } from "react-router";
 import useAuth from "../../hooks/useAuth";
 import useAxiosSecure from "../../hooks/useAxiosSecure";
 import { useQuery } from "@tanstack/react-query";
 import Loader from "../../components/Loader/Loader";
 import useSaveDataToDB from "../../hooks/useSaveData";
 import { confirmAlert, errorAlert, successAlert } from "../alerts/alerts";
+import NotFound from "../NotFound/NotFound";
 
 const getDayHourAgo = (dateString) => {
   const postedTime = new Date(dateString);
@@ -97,6 +98,7 @@ const PropertyDetails = () => {
   } = useForm();
 
   console.log(property);
+  if (propertyId !== property._id) return <NotFound />;
 
   const onSubmit = async (data) => {
     const result = await confirmAlert(
@@ -137,6 +139,12 @@ const PropertyDetails = () => {
   };
 
   const handleWishlist = async () => {
+    const userRes = await axiosSecure.get(`/user?email=${user.email}`);
+    if (userRes.data.role !== "user")
+      return errorAlert(
+        "Ooops!!",
+        `Sorry You are ${userRes.data.role}. You can't buy property`
+      );
     const wishlistInfo = {
       propertyId: property?._id,
       title,
