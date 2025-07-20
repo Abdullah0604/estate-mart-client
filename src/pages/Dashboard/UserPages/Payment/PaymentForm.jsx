@@ -7,6 +7,7 @@ import useAxiosSecure from "../../../../hooks/useAxiosSecure";
 import useAuth from "../../../../hooks/useAuth";
 import Loader from "../../../../components/Loader/Loader";
 import { errorAlert } from "../../../alerts/alerts";
+import NotFound from "../../../NotFound/NotFound";
 
 function PaymentForm() {
   const stripe = useStripe();
@@ -17,7 +18,11 @@ function PaymentForm() {
   const navigate = useNavigate();
   console.log(offeredPropertyId);
 
-  const { data: offeredProperty, isPending } = useQuery({
+  const {
+    data: offeredProperty,
+    isPending,
+    isError,
+  } = useQuery({
     queryKey: ["offered-property", offeredPropertyId],
     queryFn: async () => {
       const res = await axiosSecure.get(
@@ -26,8 +31,16 @@ function PaymentForm() {
       return res.data;
     },
   });
-
   if (isPending) return <Loader />;
+
+  // ✅ Handle if ID is invalid (backend returns 404 or bad structure)
+  if (
+    isError ||
+    !offeredProperty ||
+    offeredProperty._id !== offeredPropertyId
+  ) {
+    return <NotFound />;
+  }
   console.log(offeredProperty);
 
   const amountInCents = offeredProperty.offerAmount * 100;
@@ -37,99 +50,105 @@ function PaymentForm() {
     // Block native form submission.
     event.preventDefault();
 
-    if (!stripe || !elements) {
-      // Stripe.js has not loaded yet. Make sure to disable
-      // form submission until Stripe.js has loaded.
-      return;
-    }
+    try {
+      if (!stripe || !elements) {
+        // Stripe.js has not loaded yet. Make sure to disable
+        // form submission until Stripe.js has loaded.
+        return;
+      }
 
-    const card = elements.getElement(CardElement);
+      const card = elements.getElement(CardElement);
 
-    if (!card) {
-      return;
-    }
+      if (!card) {
+        return;
+      }
 
-    const { error, paymentMethod } = await stripe.createPaymentMethod({
-      type: "card",
-      card,
-    });
+      const { error, paymentMethod } = await stripe.createPaymentMethod({
+        type: "card",
+        card,
+      });
 
-    if (error) {
-      return errorAlert("[error]", error.message);
-    } else {
-      console.log("[PaymentMethod]", paymentMethod);
-    }
+      if (error) {
+        return errorAlert("[error]", error.message);
+      } else {
+        console.log("[PaymentMethod]", paymentMethod);
+      }
 
-    //step 2: payment intend
-    const res = await axiosSecure.post("/create-payment-intent", {
-      amountInCents,
-      offeredPropertyId,
-    });
+      //step 2: payment intend
+      const res = await axiosSecure.post("/create-payment-intent", {
+        amountInCents,
+        offeredPropertyId,
+      });
 
-    const clientSecret = res.data.clientSecret;
-    const result = await stripe.confirmCardPayment(clientSecret, {
-      payment_method: {
-        card: elements.getElement(CardElement),
-        billing_details: {
-          name: user.displayName,
-          email: user.email,
+      const clientSecret = res.data.clientSecret;
+      const result = await stripe.confirmCardPayment(clientSecret, {
+        payment_method: {
+          card: elements.getElement(CardElement),
+          billing_details: {
+            name: user.displayName,
+            email: user.email,
+          },
         },
-      },
-    });
+      });
 
-    if (result.error) {
-      return errorAlert("Error!", result.error.message);
-    } else {
-      if (result.paymentIntent.status === "succeeded") {
-        console.log("Payment Succeeded!!");
+      if (result.error) {
+        return errorAlert("Error!", result.error.message);
+      } else {
+        if (result.paymentIntent.status === "succeeded") {
+          console.log("Payment Succeeded!!");
 
-        try {
-          const paymentRes = await axiosSecure.patch(
-            `/offered-property/${offeredPropertyId}/buy`,
-            {
-              transactionId: result.paymentIntent.id, // ensure you send the Stripe transaction ID
-            }
-          );
+          try {
+            const paymentRes = await axiosSecure.patch(
+              `/offered-property/${offeredPropertyId}/buy`,
+              {
+                transactionId: result.paymentIntent.id, // ensure you send the Stripe transaction ID
+                paid_date: new Date().toISOString(),
+              }
+            );
 
-          if (paymentRes.data?.success) {
-            Swal.fire({
-              title: "Payment Successful!",
-              html: `
+            if (paymentRes.data?.success) {
+              Swal.fire({
+                title: "Payment Successful!",
+                html: `
           <p><strong>Transaction ID:</strong> ${result.paymentIntent.id}</p>
           <p><strong>Payment Method:</strong> ${result.paymentIntent.payment_method_types}</p>
         `,
-              icon: "success",
-              confirmButtonText: "Go to Properties Bought",
-              confirmButtonColor: "#CAEB66",
-            }).then(() => {
-              navigate("/user-dashboard/properties-bought");
-            });
-          } else {
+                icon: "success",
+                confirmButtonText: "Go to Properties Bought",
+                confirmButtonColor: "#CAEB66",
+              }).then(() => {
+                navigate("/user-dashboard/properties-bought");
+              });
+            } else {
+              Swal.fire({
+                title: "Payment Error!",
+                text:
+                  paymentRes.data?.message ||
+                  "Something went wrong while updating the property.",
+                icon: "error",
+                confirmButtonText: "Okay",
+                confirmButtonColor: "#d33",
+              });
+            }
+          } catch (error) {
             Swal.fire({
-              title: "Payment Error!",
+              title: "Server Error!",
               text:
-                paymentRes.data?.message ||
-                "Something went wrong while updating the property.",
+                error.response?.data?.message ||
+                error.message ||
+                "Failed to update property status after payment.",
               icon: "error",
               confirmButtonText: "Okay",
               confirmButtonColor: "#d33",
             });
           }
-        } catch (error) {
-          Swal.fire({
-            title: "Server Error!",
-            text:
-              error.response?.data?.message ||
-              error.message ||
-              "Failed to update property status after payment.",
-            icon: "error",
-            confirmButtonText: "Okay",
-            confirmButtonColor: "#d33",
-          });
         }
       }
+    } catch (error) {
+      errorAlert("Error!", error.response.data.error);
+      console.log(error.response.data.error);
     }
-    console.log("res from intent", res);
+    // console.log("res from intent", res);
   };
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-100 px-4">

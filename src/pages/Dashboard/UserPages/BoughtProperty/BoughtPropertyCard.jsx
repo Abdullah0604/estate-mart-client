@@ -16,6 +16,7 @@ const BoughtPropertyCard = ({ property, onPay }) => {
     agentName,
     offerAmount,
     status,
+    transactionId,
   } = property;
 
   return (
@@ -71,6 +72,13 @@ const BoughtPropertyCard = ({ property, onPay }) => {
             <div className="text-green-600 text-sm font-semibold flex flex-col gap-1">
               <div className="flex items-center gap-1">
                 <FaCheckCircle /> Status: {status}
+              </div>
+
+              <div className="flex items-center gap-2">
+                <span className="text-gray-700 font-semibold">Txn ID:</span>
+                <span className="font-mono bg-green-100 px-2 py-0.5 rounded text-green-800 break-all">
+                  {transactionId}
+                </span>
               </div>
             </div>
           )}

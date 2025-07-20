@@ -13,13 +13,14 @@ import {
 import Logo from "../Logo/Logo";
 import useAuth from "../../hooks/useAuth";
 import useUserRole from "../../hooks/useUserRole";
+import Loader from "../Loader/Loader";
 
 function Navbar() {
   const [isOpenMenu, setIsOpenMenu] = useState(false);
   const navigate = useNavigate();
   const { user, logoutUser } = useAuth();
   const { role } = useUserRole();
-  console.log(user);
+
   const handleCloseMenu = () => {
     setIsOpenMenu(false);
   };
@@ -130,15 +131,21 @@ function Navbar() {
                 {isOpenMenu && (
                   <div className="w-48 absolute bg-base-300/90 dark:bg-slate-300/10 z-50 shadow-2xl rounded-lg top-14 right-2 pt-5  space-y-4">
                     <ul className="xl:hidden space-y-2 px-2">{links}</ul>
-                    <button
-                      onClick={handleLogOut}
-                      className="bg-primaryColor w-full text-left shadow py-2 flex items-center  gap-2 px-6 sm:px-6 text-slate-100 rounded-b-lg"
-                    >
-                      logout{" "}
-                      <span className="font-bold">
-                        <CiLogout size={18} className="stroke-1" />
+
+                    <div>
+                      <span className=" w-full text-left  py-1 px-4 text-sm md:text-base ">
+                        {user.displayName}
                       </span>
-                    </button>
+                      <button
+                        onClick={handleLogOut}
+                        className="bg-primaryColor w-full text-left shadow py-2 flex items-center  gap-2 px-6 sm:px-6 text-slate-100 rounded-b-lg"
+                      >
+                        logout{" "}
+                        <span className="font-bold">
+                          <CiLogout size={18} className="stroke-1" />
+                        </span>
+                      </button>
+                    </div>
                   </div>
                 )}
               </div>

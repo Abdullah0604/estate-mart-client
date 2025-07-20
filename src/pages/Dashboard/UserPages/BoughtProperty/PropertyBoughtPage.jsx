@@ -39,7 +39,7 @@ const PropertyBoughtPage = () => {
         {offeredProperties.length
           ? offeredProperties.map((property) => (
               <BoughtPropertyCard
-                key={property.id}
+                key={property._id}
                 property={property}
                 onPay={handlePay}
               />

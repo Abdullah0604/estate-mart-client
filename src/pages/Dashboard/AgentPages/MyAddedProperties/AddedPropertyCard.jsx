@@ -42,8 +42,8 @@ const AddedPropertyCard = ({ property, handleDelete }) => {
       <div></div>
 
       <div className="text-sm text-gray-700">
-        <p>Min Price: ৳{priceMin}</p>
-        <p>Max Price: ৳{priceMax}</p>
+        <p>Min Price: ${priceMin}</p>
+        <p>Max Price: ${priceMax}</p>
       </div>
 
       <div className="flex justify-between items-center mt-3 gap-2">

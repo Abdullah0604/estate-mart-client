@@ -2,26 +2,33 @@ import { useForm } from "react-hook-form";
 import FormInput from "./FormInput";
 import useAuth from "../../../../hooks/useAuth";
 import axios from "axios";
-import Swal from "sweetalert2";
+// import Swal from "sweetalert2";
 import useSaveDataToDB from "../../../../hooks/useSaveData";
 import { errorAlert, successAlert } from "../../../alerts/alerts";
 import Loader from "../../../../components/Loader/Loader";
 import { useState } from "react";
+import useAxiosSecure from "../../../../hooks/useAxiosSecure";
 
 const AddPropertyForm = () => {
   const [imageUploading, setImageUploading] = useState(false);
-
+  const axiosSecure = useAxiosSecure();
   const { user } = useAuth();
   const { mutate: savePropertyData, isPending } =
     useSaveDataToDB("/properties");
   const {
     register,
     handleSubmit,
-
     formState: { errors },
   } = useForm();
 
   const onSubmit = async (data) => {
+    const userRes = await axiosSecure.get(`/user?email=${user.email}`);
+    if (userRes.data.isFraud)
+      return errorAlert(
+        "Ooops!!",
+        `Sorry You are Fraud Agent. You can't add property`
+      );
+
     setImageUploading(true);
     try {
       const image = data.image[0];
@@ -174,23 +181,23 @@ const AddPropertyForm = () => {
 
           {/* Price Range */}
           <FormInput
-            label="Price Range (Min)"
+            label="Min Price (USD)"
             name="priceMin"
             type="number"
             register={register}
             required
             error={errors.priceMin}
-            placeholder="120000(USD)"
+            placeholder="Amount must be no more than $999,999.99"
           />
 
           <FormInput
-            label="Price Range (Max)"
+            label="Max Price  (USD)"
             name="priceMax"
             type="number"
             register={register}
             required
             error={errors.priceMax}
-            placeholder="130000(USD)"
+            placeholder="Amount must be no more than $999,999.99"
           />
 
           {/* Submit Button */}

@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import useAuth from "./useAuth";
 import useAxiosSecure from "./useAxiosSecure";
+import Loader from "../components/Loader/Loader";
 
 const useUserRole = () => {
   const { user, loading: authLoading } = useAuth();

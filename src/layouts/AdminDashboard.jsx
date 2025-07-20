@@ -68,7 +68,10 @@ function UserDashboard() {
             <Logo />
 
             <li className="text-base font-semibold border-b-2 border-gray-300/70 mt-5">
-              <NavLink to="/profile" className="flex items-center gap-3">
+              <NavLink
+                to="/admin-dashboard/profile"
+                className="flex items-center gap-3"
+              >
                 <span className="bg-green-700 text-white rounded-full p-2">
                   <FaUserCircle size={20} />
                 </span>

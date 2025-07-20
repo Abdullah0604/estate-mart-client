@@ -56,14 +56,7 @@ const router = createBrowserRouter([
           </PrivateRoute>
         ),
       },
-      {
-        path: "profile",
-        element: (
-          <PrivateRoute>
-            <Profile />
-          </PrivateRoute>
-        ),
-      },
+
       {
         path: "register",
         element: <Register />,
@@ -87,6 +80,22 @@ const router = createBrowserRouter([
       </UserRoute>
     ),
     children: [
+      {
+        index: true,
+        element: (
+          <UserRoute>
+            <Profile />
+          </UserRoute>
+        ),
+      },
+      {
+        path: "profile",
+        element: (
+          <UserRoute>
+            <Profile />
+          </UserRoute>
+        ),
+      },
       {
         path: "wishlist",
         element: (
@@ -139,6 +148,22 @@ const router = createBrowserRouter([
     ),
     children: [
       {
+        index: true,
+        element: (
+          <AgentRoute>
+            <Profile />
+          </AgentRoute>
+        ),
+      },
+      {
+        path: "profile",
+        element: (
+          <AgentRoute>
+            <Profile />
+          </AgentRoute>
+        ),
+      },
+      {
         path: "add-property",
         element: (
           <AgentRoute>
@@ -189,6 +214,22 @@ const router = createBrowserRouter([
       </AdminRoute>
     ),
     children: [
+      {
+        index: true,
+        element: (
+          <AdminRoute>
+            <Profile />
+          </AdminRoute>
+        ),
+      },
+      {
+        path: "profile",
+        element: (
+          <AdminRoute>
+            <Profile />
+          </AdminRoute>
+        ),
+      },
       {
         path: "manage-properties",
         element: (
