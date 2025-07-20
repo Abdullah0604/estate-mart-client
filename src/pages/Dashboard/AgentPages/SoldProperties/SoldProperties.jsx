@@ -5,7 +5,6 @@ import Loader from "../../../../components/Loader/Loader";
 import { useQuery } from "@tanstack/react-query";
 
 const SoldProperties = () => {
-  // /agent/sold-properties
   const { user } = useAuth();
   const axiosSecure = useAxiosSecure();
 
@@ -22,11 +21,27 @@ const SoldProperties = () => {
 
   if (isPending) return <Loader />;
 
+  // ✅ Calculate total sold amount
+  const totalSoldAmount = soldProperties.reduce(
+    (sum, item) => sum + (item.offerAmount || 0),
+    0
+  );
+
   return (
-    <section className=" xl:px-16  py-10">
+    <section className="xl:px-16 py-10">
       <h2 className="text-3xl font-bold text-[#077F46] mb-6">
         My Sold Properties
       </h2>
+
+      {/* ✅ Total Sold Amount Summary */}
+      <div className="mb-6 bg-[#E8F5EC] border-l-4 border-[#077F46] text-[#077F46] px-6 py-10 rounded shadow-sm">
+        <p className="text-xl font-semibold">
+          Total Sold Amount:{" "}
+          <span className="text-[#055B33]">
+            ${totalSoldAmount.toLocaleString()}
+          </span>
+        </p>
+      </div>
 
       <div className="overflow-x-auto bg-white rounded-lg shadow">
         <table className="min-w-full text-sm text-left text-gray-700">

@@ -29,6 +29,7 @@ import {
   AdminRoute,
 } from "./ImportedPages";
 import NotFound from "../pages/NotFound/NotFound";
+import AdvertiseProperties from "../pages/Dashboard/AdminPages/AdvertiseProperties/AdvertiseProperties";
 
 const router = createBrowserRouter([
   // main layout
@@ -251,6 +252,14 @@ const router = createBrowserRouter([
         element: (
           <AdminRoute>
             <ManageReviews />
+          </AdminRoute>
+        ),
+      },
+      {
+        path: "advertise-property",
+        element: (
+          <AdminRoute>
+            <AdvertiseProperties />
           </AdminRoute>
         ),
       },

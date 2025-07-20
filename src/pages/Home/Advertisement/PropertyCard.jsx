@@ -22,7 +22,7 @@ const PropertyCard = ({
       className="w-full h-48 object-cover"
     />
     <div className="p-4">
-      <p className="text-sm text-gray-600 mb-1 flex items-center gap-2">
+      <p className="text-sm text-gray-600 mb-1 flex items-center gap-2 h-12">
         <FaMapMarkerAlt className="text-[#077F46]" /> {location}
       </p>
       <p className="text-[#077F46] font-semibold mb-1 flex items-center gap-2">

@@ -98,7 +98,6 @@ const PropertyDetails = () => {
   } = useForm();
 
   console.log(property);
-  if (propertyId !== property._id) return <NotFound />;
 
   const onSubmit = async (data) => {
     const result = await confirmAlert(
@@ -195,6 +194,7 @@ const PropertyDetails = () => {
   };
 
   if (isPending) return <Loader />;
+  if (propertyId != property._id) return <NotFound />;
   if (reviewPending) return <Loader />;
   if (reviewLoading) return <Loader />;
   if (wishlistLoading) return <Loader />;

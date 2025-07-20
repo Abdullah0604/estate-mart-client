@@ -1,14 +1,6 @@
 import { NavLink, Outlet } from "react-router";
-import {
-  FaUserCircle,
-  FaHeart,
-  FaHome,
-  FaStar,
-  FaPlus,
-  FaList,
-  FaDollarSign,
-  FaEnvelopeOpenText,
-} from "react-icons/fa";
+import { FaUserCircle } from "react-icons/fa";
+import { MdCampaign } from "react-icons/md";
 import { MdOutlinePeopleAlt, MdReviews } from "react-icons/md";
 import { RiBuilding4Line } from "react-icons/ri";
 import Logo from "../components/Logo/Logo";
@@ -112,6 +104,17 @@ function UserDashboard() {
                   <MdReviews size={20} />
                 </span>
                 Manage Reviews
+              </NavLink>
+            </li>
+            <li className="text-base font-semibold border-b-2 border-gray-300/70">
+              <NavLink
+                to="/admin-dashboard/advertise-property"
+                className="flex items-center gap-3"
+              >
+                <span className="bg-green-700 text-white rounded-full p-2">
+                  <MdCampaign size={20} />
+                </span>
+                Advertise Property
               </NavLink>
             </li>
           </ul>

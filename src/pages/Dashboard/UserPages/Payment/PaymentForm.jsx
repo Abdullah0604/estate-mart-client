@@ -110,12 +110,14 @@ function PaymentForm() {
               Swal.fire({
                 title: "Payment Successful!",
                 html: `
-          <p><strong>Transaction ID:</strong> ${result.paymentIntent.id}</p>
-          <p><strong>Payment Method:</strong> ${result.paymentIntent.payment_method_types}</p>
-        `,
+                <div style="text-align: left;">
+                <p><strong>Transaction ID:</strong> ${result.paymentIntent.id}</p>
+                <p><strong>Payment Method:</strong> ${result.paymentIntent.payment_method_types}</p>
+                </div>
+            `,
                 icon: "success",
                 confirmButtonText: "Go to Properties Bought",
-                confirmButtonColor: "#CAEB66",
+                confirmButtonColor: "#15803d", // Tailwind's green-700
               }).then(() => {
                 navigate("/user-dashboard/properties-bought");
               });
