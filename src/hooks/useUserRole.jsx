@@ -8,13 +8,13 @@ const useUserRole = () => {
   const axiosSecure = useAxiosSecure();
   const {
     data: roleData,
-    isLoading: roleLoading,
+    isPending: roleLoading,
     error,
   } = useQuery({
     queryKey: ["user-role", user?.email],
     enabled: !!user?.email && !authLoading,
     queryFn: async () => {
-      const res = await axiosSecure.get(`/user?email=${user.email}`);
+      const res = await axiosSecure.get(`/user`);
       return res.data; // expects { role: "admin" }
     },
   });

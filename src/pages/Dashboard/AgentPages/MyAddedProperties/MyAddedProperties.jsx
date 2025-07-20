@@ -5,64 +5,7 @@ import useAxiosSecure from "../../../../hooks/useAxiosSecure";
 import Loader from "../../../../components/Loader/Loader";
 import Swal from "sweetalert2";
 import { errorAlert, successAlert } from "../../../alerts/alerts";
-// const fakeAddedProperties = [
-//   {
-//     image: "https://via.placeholder.com/400x300",
-//     title: "Modern Apartment",
-//     location: "Gulshan, Dhaka",
-//     agentName: "John Doe",
-//     agentImage: "https://i.pravatar.cc/100?img=11",
-//     status: "pending", // 'verified' | 'rejected'
-//     priceRange: "$100k - $150k",
-//     minPrice: 100000,
-//     maxPrice: 150000,
-//   },
-//   {
-//     image: "https://via.placeholder.com/400x300",
-//     title: "Modern Apartment",
-//     location: "Gulshan, Dhaka",
-//     agentName: "John Doe",
-//     agentImage: "https://i.pravatar.cc/100?img=11",
-//     status: "pending", // 'verified' | 'rejected'
-//     priceRange: "$100k - $150k",
-//     minPrice: 100000,
-//     maxPrice: 150000,
-//   },
-//   {
-//     image: "https://via.placeholder.com/400x300",
-//     title: "Modern Apartment",
-//     location: "Gulshan, Dhaka",
-//     agentName: "John Doe",
-//     agentImage: "https://i.pravatar.cc/100?img=11",
-//     status: "pending", // 'verified' | 'rejected'
-//     priceRange: "$100k - $150k",
-//     minPrice: 100000,
-//     maxPrice: 150000,
-//   },
-//   {
-//     image: "https://via.placeholder.com/400x300",
-//     title: "Modern Apartment",
-//     location: "Gulshan, Dhaka",
-//     agentName: "John Doe",
-//     agentImage: "https://i.pravatar.cc/100?img=11",
-//     status: "pending", // 'verified' | 'rejected'
-//     priceRange: "$100k - $150k",
-//     minPrice: 100000,
-//     maxPrice: 150000,
-//   },
-//   {
-//     image: "https://via.placeholder.com/400x300",
-//     title: "Modern Apartment",
-//     location: "Gulshan, Dhaka",
-//     agentName: "John Doe",
-//     agentImage: "https://i.pravatar.cc/100?img=11",
-//     status: "pending", // 'verified' | 'rejected'
-//     priceRange: "$100k - $150k",
-//     minPrice: 100000,
-//     maxPrice: 150000,
-//   },
-//   // add more fake objects
-// ];
+import { FiHome } from "react-icons/fi";
 
 const MyAddedProperties = () => {
   const { user } = useAuth();
@@ -75,9 +18,7 @@ const MyAddedProperties = () => {
     queryKey: ["added-properties", user?.email],
     enabled: !!user?.email, // Wait until email is available
     queryFn: async () => {
-      const res = await axiosSecure.get(
-        `/agent/properties?email=${user.email}`
-      );
+      const res = await axiosSecure.get(`/agent/properties`);
       return res.data;
     },
   });
@@ -116,15 +57,28 @@ const MyAddedProperties = () => {
         My Added Properties
       </h2>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
-        {addedProperties.map((property, idx) => (
-          <AddedPropertyCard
-            key={idx}
-            property={property}
-            handleDelete={handleDelete}
-          />
-        ))}
-      </div>
+      {addedProperties.length === 0 ? (
+        <div className="flex flex-col items-center justify-center text-center border border-gray-300 rounded-xl p-10 bg-gray-50 shadow-inner">
+          <FiHome className="text-5xl text-gray-400 mb-4" />
+          <h2 className="text-2xl font-semibold text-gray-600 mb-2">
+            No Properties Found
+          </h2>
+          <p className="text-gray-500 max-w-md">
+            You haven’t added any properties yet. Once you do, they’ll show up
+            here for management.
+          </p>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+          {addedProperties.map((property, idx) => (
+            <AddedPropertyCard
+              key={idx}
+              property={property}
+              handleDelete={handleDelete}
+            />
+          ))}
+        </div>
+      )}
     </section>
   );
 };

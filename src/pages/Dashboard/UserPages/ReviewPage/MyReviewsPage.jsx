@@ -19,7 +19,7 @@ const MyReviewsPage = () => {
     queryKey: ["reviews", user?.email],
     enabled: !!user?.email,
     queryFn: async () => {
-      const res = await axiosSecure.get(`/user/reviews?email=${user?.email}`);
+      const res = await axiosSecure.get(`/user/reviews`);
       return res.data;
     },
   });

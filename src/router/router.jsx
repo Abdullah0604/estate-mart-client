@@ -30,6 +30,7 @@ import {
 } from "./ImportedPages";
 import NotFound from "../pages/NotFound/NotFound";
 import AdvertiseProperties from "../pages/Dashboard/AdminPages/AdvertiseProperties/AdvertiseProperties";
+import Forbidden from "../pages/Forbidden/Forbidden";
 
 const router = createBrowserRouter([
   // main layout
@@ -69,6 +70,10 @@ const router = createBrowserRouter([
       {
         path: "/*",
         Component: NotFound,
+      },
+      {
+        path: "/forbidden",
+        Component: Forbidden,
       },
     ],
   },

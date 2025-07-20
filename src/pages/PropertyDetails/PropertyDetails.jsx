@@ -138,7 +138,7 @@ const PropertyDetails = () => {
   };
 
   const handleWishlist = async () => {
-    const userRes = await axiosSecure.get(`/user?email=${user.email}`);
+    const userRes = await axiosSecure.get(`/user`);
     if (userRes.data.role !== "user")
       return errorAlert(
         "Ooops!!",

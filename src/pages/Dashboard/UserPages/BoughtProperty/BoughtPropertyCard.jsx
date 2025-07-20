@@ -7,7 +7,7 @@ import {
 } from "react-icons/fa";
 import { Link } from "react-router";
 
-const BoughtPropertyCard = ({ property, onPay }) => {
+const BoughtPropertyCard = ({ property }) => {
   const {
     _id,
     property_image,
@@ -58,10 +58,7 @@ const BoughtPropertyCard = ({ property, onPay }) => {
 
           {status === "accepted" && (
             <Link to={`/user-dashboard/payment/${_id}`}>
-              <button
-                onClick={() => onPay(_id)}
-                className="w-full mt-2 bg-[#077F46] hover:bg-[#066e3e] text-white py-2 rounded-md flex justify-center items-center gap-2"
-              >
+              <button className="w-full mt-2 bg-[#077F46] hover:bg-[#066e3e] text-white py-2 rounded-md flex justify-center items-center gap-2">
                 <FaMoneyBillWave />
                 Pay Now
               </button>

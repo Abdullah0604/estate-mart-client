@@ -12,9 +12,7 @@ const SoldProperties = () => {
     queryKey: ["sold-properties", user.email],
     enabled: !!user.email,
     queryFn: async () => {
-      const res = await axiosSecure.get(
-        `/agent/sold-properties?email=${user.email}`
-      );
+      const res = await axiosSecure.get(`/agent/sold-properties`);
       return res.data;
     },
   });

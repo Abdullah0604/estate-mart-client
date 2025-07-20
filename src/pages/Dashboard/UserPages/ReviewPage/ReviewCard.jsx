@@ -2,31 +2,33 @@ import React from "react";
 import { FaTrash, FaUserTie, FaClock } from "react-icons/fa";
 
 const getDayHourAgo = (dateString) => {
-  const postedTime = new Date(dateString);
+  const reviewedTime = new Date(dateString);
   const now = new Date();
-  const diffMs = now - postedTime;
+  const diffMs = now - reviewedTime;
 
   const diffMinutes = Math.floor(diffMs / (1000 * 60));
   const diffHours = Math.floor(diffMinutes / 60);
   const diffDays = Math.floor(diffHours / 24);
 
   if (diffDays >= 1) {
-    return diffDays === 1 ? "Posted 1 day ago" : `Posted ${diffDays} days ago`;
+    return diffDays === 1
+      ? "Reviewed 1 day ago"
+      : `Reviewed ${diffDays} days ago`;
   }
 
   if (diffHours >= 1) {
     return diffHours === 1
-      ? "Posted 1 hour ago"
-      : `Posted ${diffHours} hours ago`;
+      ? "Reviewed 1 hour ago"
+      : `Reviewed ${diffHours} hours ago`;
   }
 
   if (diffMinutes >= 1) {
     return diffMinutes === 1
-      ? "Posted 1 minute ago"
-      : `Posted ${diffMinutes} minutes ago`;
+      ? "Reviewed 1 minute ago"
+      : `Reviewed ${diffMinutes} minutes ago`;
   }
 
-  return "Posted just now";
+  return "Reviewed just now";
 };
 
 const ReviewCard = ({ review, onDelete }) => {

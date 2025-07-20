@@ -16,7 +16,7 @@ const RequestedOffers = () => {
     queryKey: ["offered-properties", user?.email],
     enabled: !!user?.email,
     queryFn: async () => {
-      const res = await axiosSecure.get(`/agent/offers?email=${user?.email}`);
+      const res = await axiosSecure.get(`/agent/offers`);
       return res.data;
     },
   });
@@ -138,7 +138,7 @@ const RequestedOffers = () => {
                   ) : (
                     <span
                       className={`inline-block px-3 py-1 text-sm rounded-full font-medium ${
-                        offer.status === "accepted"
+                        offer.status === "accepted" || offer.status === "bought"
                           ? "bg-green-100 text-green-700"
                           : "bg-red-100 text-red-700"
                       }`}

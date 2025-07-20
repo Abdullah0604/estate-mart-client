@@ -22,7 +22,7 @@ const AddPropertyForm = () => {
   } = useForm();
 
   const onSubmit = async (data) => {
-    const userRes = await axiosSecure.get(`/user?email=${user.email}`);
+    const userRes = await axiosSecure.get(`/user`);
     if (userRes.data.isFraud)
       return errorAlert(
         "Ooops!!",

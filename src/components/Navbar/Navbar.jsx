@@ -19,8 +19,11 @@ function Navbar() {
   const [isOpenMenu, setIsOpenMenu] = useState(false);
   const navigate = useNavigate();
   const { user, logoutUser } = useAuth();
-  const { role } = useUserRole();
+  const { role, isLoading } = useUserRole();
 
+  if (user && isLoading) return <Loader />;
+
+  console.log(role);
   const handleCloseMenu = () => {
     setIsOpenMenu(false);
   };
