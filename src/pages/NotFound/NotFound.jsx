@@ -3,7 +3,7 @@ import errorImage from "../../assets/errors/404-error.svg";
 
 const NotFound = () => {
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center text-gray-700 px-4">
+    <div className="min-h-screen flex flex-col items-center justify-center text-gray-700 px-4 pt-24">
       <div className="px-2 md:px-8 lg:px-16 rounded-xl py-10  dark:bg-slate-100 text-center">
         <img
           src={errorImage}

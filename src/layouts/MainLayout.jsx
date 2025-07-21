@@ -4,10 +4,15 @@ import Footer from "../components/Footer/Footer";
 import { ToastContainer } from "react-toastify";
 import useAuth from "../hooks/useAuth";
 import Loader from "../components/Loader/Loader";
+import useUserRole from "../hooks/useUserRole";
 
 function MainLayout() {
-  const { loading } = useAuth();
+  const { user, loading } = useAuth();
+  const { isLoading } = useUserRole();
   if (loading) return <Loader />;
+
+  if (user && isLoading) return <Loader />;
+
   return (
     <div>
       <ToastContainer position="top-center" />

@@ -21,9 +21,7 @@ function Navbar() {
   const { user, logoutUser } = useAuth();
   const { role, isLoading } = useUserRole();
 
-  if (user && isLoading) return <Loader />;
-
-  console.log(role);
+  console.log(role, isLoading);
   const handleCloseMenu = () => {
     setIsOpenMenu(false);
   };
@@ -46,7 +44,7 @@ function Navbar() {
         </NavLink>
       </li>
 
-      {user && role === "user" && (
+      {user && role && role === "user" && (
         <li onClick={handleCloseMenu} className="font-medium">
           <NavLink
             to="/user-dashboard"
@@ -56,7 +54,7 @@ function Navbar() {
           </NavLink>
         </li>
       )}
-      {user && role === "agent" && (
+      {user && role && role === "agent" && (
         <li onClick={handleCloseMenu} className="font-medium">
           <NavLink
             to="/agent-dashboard"
@@ -66,7 +64,7 @@ function Navbar() {
           </NavLink>
         </li>
       )}
-      {user && role === "admin" && (
+      {user && role && role === "admin" && (
         <li onClick={handleCloseMenu} className="font-medium">
           <NavLink
             to="/admin-dashboard"

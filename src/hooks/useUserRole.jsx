@@ -19,7 +19,6 @@ const useUserRole = () => {
     },
   });
 
-  console.log(roleData);
   return {
     role: roleData?.role || null,
     isLoading: roleLoading || authLoading,
