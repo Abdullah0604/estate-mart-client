@@ -1,12 +1,66 @@
-# React + Vite
+# 🏡 EstateMart - Real Estate Platform
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+EstateMart is a full-featured MERN stack real estate platform that allows users to buy, sell, and manage residential and land properties. It supports role-based dashboards for **users**, **agents**, and **admins**. Built with React, TailwindCSS, Firebase, Stripe, and MongoDB, it ensures a smooth, secure, and interactive experience for all user roles.
 
-Currently, two official plugins are available:
+### 🌐 Live Site:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+🔗 [https://estate-mart-f472b.web.app](https://estate-mart-f472b.web.app)
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 🚀 Key Features
+
+- **Role-Based Authentication** using Firebase: User, Agent, and Admin dashboards with protected routes.
+- **All Verified Properties Page**: Users can explore all verified residential or land listings.
+- **Property Details Page**: View full details, add to wishlist, and submit reviews.
+- **User Dashboard**: Wishlist, make offers, review properties, and view purchased listings.
+- **Agent Dashboard**: Add/edit properties, manage offers, view sold items and total revenue.
+- **Admin Dashboard**: Verify/reject listings, manage users & reviews, and advertise featured properties.
+- **Stripe Integration**: Users can pay offered amounts securely to complete purchases.
+- **Search & Sort**: Filter properties based on location and price for better discoverability.
+- **Advertise Properties**: Admin can promote verified properties to the homepage ad section.
+- **Statistics Section**: Showcases key metrics like number of agents, properties sold, and success rate.
+
+---
+
+## 🛠️ Tech Stack
+
+### 💻 Frontend
+
+- React 19, React Router v7
+- TailwindCSS + DaisyUI
+- Firebase Authentication
+- TanStack React Query
+- React Hook Form
+- Axios & Lottie
+- Stripe JS
+- SweetAlert2 & Toastify
+
+### 🌐 Backend
+
+- Express.js
+- MongoDB Atlas
+- Stripe API
+- Firebase Admin SDK
+- Dotenv & CORS
+
+---
+
+## 🧪 Login Credentials
+
+### 🔑 Admin
+
+- **Email:** `solim@ullah.com`
+- **Password:** `Solimullah123#`
+
+- **Admin (secondary):** `anusa@begum.com`
+- **Password:** `Anusa123#`
+
+### 🔑 Agent
+
+- **Email:** `abul@basar.com`
+- **Password:** `Abul123#`
+
+---
+
+## 📁 Folder Structure (Client)
