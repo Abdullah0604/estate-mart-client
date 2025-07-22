@@ -4,8 +4,8 @@ import useAuth from "./useAuth";
 import { useEffect } from "react";
 
 const axiosSecure = axios.create({
-  // baseURL: "https://estate-mart-server.vercel.app",
-  baseURL: "http://localhost:5000",
+  baseURL: "https://estate-mart-server.vercel.app",
+  // baseURL: "http://localhost:5000",
 });
 
 function useAxiosSecure() {

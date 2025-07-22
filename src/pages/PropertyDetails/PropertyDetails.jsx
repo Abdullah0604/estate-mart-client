@@ -47,7 +47,7 @@ const PropertyDetails = () => {
   const { user } = useAuth();
   const axiosSecure = useAxiosSecure();
   const { propertyId } = useParams();
-  console.log(propertyId);
+  // console.log(propertyId);
   const { mutate: saveReviewInDB, isLoading: reviewLoading } =
     useSaveDataToDB("/reviews");
   const { mutate: saveWishlistInDB, isLoading: wishlistLoading } =
@@ -74,8 +74,8 @@ const PropertyDetails = () => {
       return res.data;
     },
   });
-  console.log(property);
-  console.log(reviews);
+  // console.log(property);
+  // console.log(reviews);
   const {
     title,
     description,
@@ -97,7 +97,7 @@ const PropertyDetails = () => {
     formState: { errors },
   } = useForm();
 
-  console.log(property);
+  // console.log(property);
 
   const onSubmit = async (data) => {
     const result = await confirmAlert(
@@ -132,7 +132,7 @@ const PropertyDetails = () => {
           "Failed to submit your review. Please try again later."
         );
 
-        console.error("Review submission error:", error);
+        // console.error("Review submission error:", error);
       },
     });
   };
@@ -190,7 +190,7 @@ const PropertyDetails = () => {
       },
     });
 
-    console.log(wishlistInfo);
+    // console.log(wishlistInfo);
   };
 
   if (isPending) return <Loader />;

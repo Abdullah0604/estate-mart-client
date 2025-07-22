@@ -5,21 +5,23 @@ import Swal from "sweetalert2";
 import useAxiosSecure from "../../../../hooks/useAxiosSecure";
 import useAuth from "../../../../hooks/useAuth";
 import Loader from "../../../../components/Loader/Loader";
-import { useEffect } from "react";
 import { errorAlert, successAlert } from "../../../alerts/alerts";
-import { Description } from "@headlessui/react";
-
-// your auth hook
+import NotFound from "../../../NotFound/NotFound";
 
 const UpdatePropertyForm = () => {
   const { propertyId } = useParams();
   const axiosSecure = useAxiosSecure();
+  // const navigate = useNavigate();
   const { user } = useAuth();
-  const { register, handleSubmit, reset } = useForm();
+  const { register, handleSubmit } = useForm();
 
-  console.log(propertyId);
   // Fetch existing property
-  const { data: property = {}, isLoading } = useQuery({
+
+  const {
+    data: property = {},
+    isLoading,
+    isError,
+  } = useQuery({
     queryKey: ["property", propertyId],
     queryFn: async () => {
       const res = await axiosSecure.get(`/properties/${propertyId}`);
@@ -60,8 +62,6 @@ const UpdatePropertyForm = () => {
           "Updated!",
           "Your property has been updated successfully."
         );
-
-        // Optional: navigate or refetch if needed
       } else {
         errorAlert("No Changes", "No updates were made to this property.");
       }
@@ -71,13 +71,9 @@ const UpdatePropertyForm = () => {
     }
   };
 
-  // Reset form when data arrives
-  useEffect(() => {
-    if (property) {
-      reset(property);
-    }
-  }, [property, reset]);
   if (isLoading) return <Loader />;
+  // console.log(isError);
+  if (!property?._id || propertyId !== property._id) return <NotFound />;
 
   return (
     <div className="max-w-xl mx-auto p-6 my-10 bg-white rounded shadow">
@@ -87,15 +83,18 @@ const UpdatePropertyForm = () => {
           <label className="font-semibold text-sm">Property Title</label>
           <input
             {...register("title")}
+            defaultValue={property.title}
             className="input input-bordered w-full"
             required
           />
         </div>
+
         <div>
           <label className="font-semibold text-sm">Property Description</label>
           <textarea
             {...register("description")}
-            className=" outline-2 p-2 rounded-sm outline-gray-300 w-full h-28 text-sm"
+            defaultValue={property.description}
+            className="outline-2 p-2 rounded-sm outline-gray-300 w-full h-28 text-sm"
             required
           ></textarea>
         </div>
@@ -104,6 +103,7 @@ const UpdatePropertyForm = () => {
           <label className="font-semibold text-sm">Property Location</label>
           <input
             {...register("location")}
+            defaultValue={property.location}
             className="input input-bordered w-full"
             required
           />
@@ -113,6 +113,7 @@ const UpdatePropertyForm = () => {
           <label className="font-semibold text-sm">Property Image URL</label>
           <input
             {...register("property_image")}
+            defaultValue={property.property_image}
             className="input input-bordered w-full"
             required
           />
@@ -123,6 +124,7 @@ const UpdatePropertyForm = () => {
           <input
             type="number"
             {...register("priceMin")}
+            defaultValue={property.priceMin}
             className="input input-bordered w-full"
             required
           />
@@ -133,6 +135,7 @@ const UpdatePropertyForm = () => {
           <input
             type="number"
             {...register("priceMax")}
+            defaultValue={property.priceMax}
             className="input input-bordered w-full"
             required
           />
@@ -141,7 +144,7 @@ const UpdatePropertyForm = () => {
         <div>
           <label className="font-semibold text-sm">Agent Name</label>
           <input
-            value={user.displayName}
+            value={property.agentName || user?.displayName || ""}
             readOnly
             className="input input-bordered w-full"
           />
@@ -150,7 +153,7 @@ const UpdatePropertyForm = () => {
         <div>
           <label className="font-semibold text-sm">Agent Email</label>
           <input
-            value={user ? user.email : ""}
+            value={property.agentEmail || user?.email || ""}
             readOnly
             className="input input-bordered w-full"
           />

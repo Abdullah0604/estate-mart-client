@@ -73,6 +73,7 @@ const ManageUsers = () => {
 
   const handleRemoveUser = async (uid) => {
     // Ask for confirmation before deleting
+    // console.log(uid);
     const confirm = await confirmAlert(
       "This user will be removed from Firebase and your database.",
       "Yes, delete"

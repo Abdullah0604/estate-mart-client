@@ -58,7 +58,7 @@ const RequestedOffers = () => {
       "Yes, reject"
     );
 
-    console.log(result.isConfirmed);
+    // console.log(result.isConfirmed);
     if (!result.isConfirmed) return;
 
     try {

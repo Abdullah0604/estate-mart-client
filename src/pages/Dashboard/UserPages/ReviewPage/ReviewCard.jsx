@@ -32,7 +32,7 @@ const getDayHourAgo = (dateString) => {
 };
 
 const ReviewCard = ({ review, onDelete }) => {
-  const { _id, propertyTitle, agentName, reviewTime, description } = review;
+  const { _id, propertyTitle, agentName, reviewTime, reviewText } = review;
 
   return (
     <div className="bg-white p-5 rounded-lg shadow-md space-y-2 flex flex-col justify-between">
@@ -43,7 +43,7 @@ const ReviewCard = ({ review, onDelete }) => {
       <p className="flex items-center gap-2 text-sm text-gray-500">
         <FaClock /> {getDayHourAgo(reviewTime)}
       </p>
-      <p className="text-gray-700 text-sm">{description}</p>
+      <p className="text-gray-700 text-sm">{reviewText}</p>
 
       <button
         onClick={() => onDelete(_id)}

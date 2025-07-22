@@ -2,13 +2,14 @@ import { MdOutlineHomeWork } from "react-icons/md";
 import bannerImg from "../../../assets/house/property-10.jpg";
 import float1 from "../../../assets/house/property-11.jpg";
 import float2 from "../../../assets/house/property-12.jpg";
-import BannerForm from "./BannerForm";
 import BannerStats from "./BannerStats";
+import { Link } from "react-router";
+import { FaSearch } from "react-icons/fa";
 
 const Banner = () => {
   return (
     <section className=" py-12 px-4  pt-36 ">
-      <div className="max-w-[1480px] mx-auto flex flex-col-reverse min-[900px]:flex-row gap-y-24 ">
+      <div className="max-w-[1480px] mx-auto flex flex-col-reverse min-[1000px]:flex-row gap-y-24 ">
         {/* Left Side */}
         <div className="flex-1">
           {/* Badge */}
@@ -33,8 +34,17 @@ const Banner = () => {
             </p>
           </div>
 
-          {/* Search Box */}
-          <BannerForm />
+          <div className="">
+            <Link to="/all-properties">
+              <button
+                type="submit"
+                className="w-full bg-[#077F46] hover:bg-[#066e3e] text-white font-semibold py-2 rounded-lg flex justify-center items-center gap-2"
+              >
+                <FaSearch size={18} />
+                Find Properties
+              </button>
+            </Link>
+          </div>
 
           {/* Stats */}
           <BannerStats />

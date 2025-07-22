@@ -21,7 +21,7 @@ function Navbar() {
   const { user, logoutUser } = useAuth();
   const { role, isLoading } = useUserRole();
 
-  console.log(role, isLoading);
+  // console.log(role, isLoading);
   const handleCloseMenu = () => {
     setIsOpenMenu(false);
   };

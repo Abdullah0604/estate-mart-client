@@ -69,7 +69,7 @@ const AddPropertyForm = () => {
       // save property data in database
       savePropertyData(propertyInfo, {
         onSuccess: (res) => {
-          console.log("Property saved:", res);
+          // console.log("Property saved:", res);
           successAlert(
             "Property Submitted!",
             "Your property listing has been added successfully and is pending admin verification."

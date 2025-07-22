@@ -16,7 +16,7 @@ function PaymentForm() {
   const { offeredPropertyId } = useParams();
   const { user } = useAuth();
   const navigate = useNavigate();
-  console.log(offeredPropertyId);
+  // console.log(offeredPropertyId);
 
   const {
     data: offeredProperty,
@@ -41,10 +41,10 @@ function PaymentForm() {
   ) {
     return <NotFound />;
   }
-  console.log(offeredProperty);
+  // console.log(offeredProperty);
 
   const amountInCents = offeredProperty.offerAmount * 100;
-  console.log(amountInCents);
+  // console.log(amountInCents);
 
   const handleSubmit = async (event) => {
     // Block native form submission.
@@ -70,8 +70,6 @@ function PaymentForm() {
 
       if (error) {
         return errorAlert("[error]", error.message);
-      } else {
-        console.log("[PaymentMethod]", paymentMethod);
       }
 
       //step 2: payment intend
@@ -95,7 +93,7 @@ function PaymentForm() {
         return errorAlert("Error!", result.error.message);
       } else {
         if (result.paymentIntent.status === "succeeded") {
-          console.log("Payment Succeeded!!");
+          // console.log("Payment Succeeded!!");
 
           try {
             const paymentRes = await axiosSecure.patch(
@@ -148,7 +146,7 @@ function PaymentForm() {
       }
     } catch (error) {
       errorAlert("Error!", error.response.data.error);
-      console.log(error.response.data.error);
+      // console.log(error.response.data.error);
     }
     // console.log("res from intent", res);
   };

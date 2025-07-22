@@ -16,8 +16,8 @@ const validatePassword = (password) => {
     return false;
   }
 
-  if (!/[!@#$%^&*]/.test(password)) {
-    errors = "Password must contain at least one special character.";
+  if (!/[^a-zA-Z0-9]/.test(password)) {
+    const errors = "Password must contain at least one special character.";
     toast.error(errors);
     return false;
   }

@@ -80,7 +80,7 @@ const Register = () => {
             };
 
             saveUser(userInfo);
-            console.log(result.user);
+            // console.log(result.user);
             setLoading(false);
             if (result.user) {
               Swal.fire({
@@ -90,7 +90,7 @@ const Register = () => {
               });
             }
           });
-          console.log(cloudinaryRes.data?.url);
+          // console.log(cloudinaryRes.data?.url);
           navigate("/");
         })
         .catch((error) => {
@@ -104,8 +104,8 @@ const Register = () => {
       return;
     }
 
-    console.log("Form data:", data);
-    console.log("Form image:", data.image[0]);
+    // console.log("Form data:", data);
+    // console.log("Form image:", data.image[0]);
     // toast.success("Registration successful (demo)");
   };
   if (imageUploading) return <Loader />;

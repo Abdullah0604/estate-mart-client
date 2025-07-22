@@ -17,7 +17,7 @@ function SocialLogin() {
   const handleLoginWithGoogle = () => {
     googleLogin()
       .then(async (result) => {
-        console.log(result);
+        // console.log(result);
         const user = result.user;
 
         const socialUserRes = await axiosSecure.get(
@@ -42,7 +42,7 @@ function SocialLogin() {
 
           saveUser(userInfo);
         }
-        console.log(socialUserRes);
+        // console.log(socialUserRes);
         if (result.user) {
           Swal.fire({
             title: "Good to see you again!",

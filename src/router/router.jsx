@@ -72,6 +72,10 @@ const router = createBrowserRouter([
         Component: NotFound,
       },
       {
+        path: "not-found",
+        Component: NotFound,
+      },
+      {
         path: "/forbidden",
         Component: Forbidden,
       },

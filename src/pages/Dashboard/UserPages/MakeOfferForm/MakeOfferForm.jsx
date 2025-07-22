@@ -25,7 +25,7 @@ const MakeOfferForm = () => {
     userEmail,
   } = location.state || {};
 
-  console.log(location.state);
+  // console.log(location.state);
   const {
     register,
     handleSubmit,
@@ -86,7 +86,7 @@ const MakeOfferForm = () => {
       },
     });
 
-    console.log("Submitting Offer:", offerData);
+    // console.log("Submitting Offer:", offerData);
   };
 
   if (isLoading) return <Loader />;

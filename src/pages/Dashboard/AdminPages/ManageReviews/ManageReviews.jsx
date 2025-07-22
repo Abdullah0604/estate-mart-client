@@ -22,7 +22,7 @@ const ManageReviews = () => {
     },
   });
   const handleDelete = async (id) => {
-    console.log("Delete review with id:", id);
+    // console.log("Delete review with id:", id);
     const result = await confirmAlert(
       "You won't be able to revert this!",
       "Yes, delete it"
@@ -30,7 +30,7 @@ const ManageReviews = () => {
 
     if (!result.isConfirmed) return; // user canceled
     const res = await axiosSecure.delete(`/reviews/${id}`);
-    console.log(res);
+    // console.log(res);
     if (res.data.deletedCount) {
       // Optionally show an error alert or toast here
       successAlert("Deleted!", "Review deleted successfully");

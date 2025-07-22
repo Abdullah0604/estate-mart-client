@@ -47,7 +47,7 @@ const Login = () => {
         fbLoginError(error);
         setLoading(false);
       });
-    console.log("Logging in with:", data);
+    // console.log("Logging in with:", data);
     toast.success("Login successful (demo)");
   };
 
