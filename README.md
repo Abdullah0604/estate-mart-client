@@ -7,7 +7,7 @@ EstateMart is a full-featured MERN stack real estate platform that allows users 
 🔗 [https://estate-mart-f472b.web.app](https://estate-mart-f472b.web.app)
 
 ---
-
+### Note: I have not added dark mode feature.
 ## 🚀 Key Features
 
 - **Role-Based Authentication** using Firebase: User, Agent, and Admin dashboards with protected routes.
