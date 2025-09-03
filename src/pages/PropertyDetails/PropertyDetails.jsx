@@ -26,7 +26,8 @@ const getDayHourAgo = (dateString) => {
   const now = new Date();
   const diffMs = now - postedTime;
 
-  const diffHours = Math.floor(diffMs / (1000 * 60 * 60));
+  const diffMinutes = Math.floor(diffMs / (1000 * 60));
+  const diffHours = Math.floor(diffMinutes / 60);
   const diffDays = Math.floor(diffHours / 24);
 
   if (diffDays >= 1) {
@@ -37,6 +38,12 @@ const getDayHourAgo = (dateString) => {
     return diffHours === 1
       ? "Posted 1 hour ago"
       : `Posted ${diffHours} hours ago`;
+  }
+
+  if (diffMinutes >= 1) {
+    return diffMinutes === 1
+      ? "Posted 1 minute ago"
+      : `Posted ${diffMinutes} minutes ago`;
   }
 
   return "Posted just now";
